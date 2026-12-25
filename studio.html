@@ -1396,7 +1396,7 @@
 </head>
 <body>
 
-  <!-- SENT SUCCESS BANNER (Shown when FormSubmit redirects back after email + image delivery) -->
+  <!-- SENT CONFIRMATION / WHATSAPP GUIDE BANNER -->
   <div class="sent-banner" id="sentBanner" role="status">
     <div class="container sent-banner-inner">
       <span>Design mockup image &amp; specifications have been emailed to Suhana Sign Board (signboardsuhana@gmail.com). Our team will call you shortly!</span>
@@ -1811,8 +1811,8 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               Email This Design to Suhana Sign Board
             </button>
-            <a id="studioWaBtn" href="https://wa.me/919045389599" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%; height:42px; font-size:0.84rem;">
-              Send Design Specs on WhatsApp
+            <a id="studioWaBtn" href="https://wa.me/919045389599" target="_blank" rel="noopener" class="btn btn-wa" style="width:100%; height:42px; font-size:0.84rem;" onclick="sendDesignToWhatsApp(event)">
+              Send Design &amp; Photo on WhatsApp
             </a>
           </div>
         </div>
@@ -2032,7 +2032,7 @@
 
           <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-outline-light" style="flex:1; height:40px; font-size:0.8rem;" onclick="downloadSnapshot()">Download Image</button>
-            <a id="modalWaFallback" href="https://wa.me/919045389599" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; height:40px; font-size:0.8rem;">Send via WhatsApp</a>
+            <a id="modalWaFallback" href="https://wa.me/919045389599" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; height:40px; font-size:0.8rem;" onclick="sendDesignToWhatsApp(event)">Send via WhatsApp</a>
           </div>
         </form>
       </div>
@@ -2563,7 +2563,7 @@
       renderStudio();
     }
 
-    // 8. Unified Canvas Mockup Renderer (Used by BOTH Save PNG & Email Attachment!)
+    // 8. Unified Canvas Mockup Renderer (Used by Save PNG, Email Attachment & WhatsApp!)
     function drawRoundedRect(ctx, x, y, w, h, r) {
       const radius = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
@@ -2707,6 +2707,45 @@
       link.download = `suhana-signboard-mockup.png`;
       link.href = c.toDataURL('image/png');
       link.click();
+    }
+
+    // Send Design Specs + Auto-Save/Copy Mockup Image for WhatsApp
+    function sendDesignToWhatsApp(e) {
+      e.preventDefault();
+
+      const canvas = renderMockupCanvas();
+      const safeBrand = (state.text.trim() || 'design').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+      const fileName = `suhana-signboard-${safeBrand}.jpg`;
+
+      // 1. Automatically download the JPG mockup so it's #1 in the user's Gallery/Downloads
+      const dlLink = document.createElement('a');
+      dlLink.download = fileName;
+      dlLink.href = canvas.toDataURL('image/jpeg', 0.9);
+      document.body.appendChild(dlLink);
+      dlLink.click();
+      dlLink.remove();
+
+      // 2. Best-effort copy image to clipboard (allows instant Ctrl+V paste in WhatsApp Web)
+      if (navigator.clipboard && window.ClipboardItem) {
+        canvas.toBlob(blob => {
+          if (!blob) return;
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).catch(() => {});
+        }, 'image/png');
+      }
+
+      // 3. Show clear on-screen instruction banner
+      const banner = document.getElementById('sentBanner');
+      if (banner) {
+        banner.querySelector('span').textContent =
+          'Mockup image saved! In WhatsApp, tap the Attach (📎) Gallery icon — or press Ctrl+V on PC — to send your design photo with the message.';
+        banner.classList.add('show');
+      }
+
+      // 4. Open WhatsApp chat to +91 9045389599 with all specs pre-filled
+      const msgText = buildDesignSpecSummary(true) + '\n\n(Attaching my custom Studio design photo below)';
+      const waUrl = `https://wa.me/919045389599?text=${encodeURIComponent(msgText)}`;
+      const win = window.open(waUrl, '_blank', 'noopener');
+      if (!win) window.location.href = waUrl;
     }
 
     // 9. Email Design Modal + Real JPG File Attachment to signboardsuhana@gmail.com
