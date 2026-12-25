@@ -217,6 +217,33 @@
     .tag-light { color: var(--gold-ink); }
     .tag-light::before { background: var(--gold-deep); }
 
+    /* Sent Confirmation Toast Banner */
+    .sent-banner {
+      display: none;
+      background: linear-gradient(90deg, #0E3B23, #14532D);
+      border-bottom: 1px solid rgba(74, 222, 128, 0.45);
+      color: #ECFDF5;
+      padding: 14px 0;
+    }
+    .sent-banner.show { display: block; }
+    .sent-banner-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .sent-banner-close {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
     /* ==========================================================================
        1. TOP BAR & STICKY HEADER (UNIFIED ACROSS ALL PAGES)
        ========================================================================== */
@@ -525,14 +552,12 @@
       background-position: center;
     }
 
-    /* Backdrop 1: Dark Matte ACP Storefront Fascia */
     .bg-acp {
       background:
         linear-gradient(90deg, transparent 24.8%, rgba(0, 0, 0, 0.45) 25%, transparent 25.2%, transparent 49.8%, rgba(0, 0, 0, 0.45) 50%, transparent 50.2%, transparent 74.8%, rgba(0, 0, 0, 0.45) 75%, transparent 75.2%),
         linear-gradient(180deg, #1E222D 0%, #141720 68%, #0E1016 68.5%, #191D28 100%);
     }
 
-    /* Backdrop 2: Dark Loft Brick Cafe Wall */
     .bg-brick {
       background-color: #241916;
       background-image:
@@ -544,20 +569,17 @@
       background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
     }
 
-    /* Backdrop 3: Wood Slat Executive Reception */
     .bg-wood {
       background:
         repeating-linear-gradient(90deg, #2B1C12 0px, #352216 14px, #190F09 14px, #190F09 19px);
     }
 
-    /* Backdrop 4: Architectural Concrete Showroom */
     .bg-concrete {
       background:
         radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.14), transparent 60%),
         linear-gradient(180deg, #3C414B 0%, #2B2F38 70%, #1E2129 100%);
     }
 
-    /* Uploaded User Shop Photo Layer */
     .uploaded-photo {
       position: absolute;
       inset: 0;
@@ -570,7 +592,6 @@
 
     .uploaded-photo.visible { display: block; }
 
-    /* Ambient Darkness Overlay controlled by Day <-> Midnight slider */
     .night-curtain {
       position: absolute;
       inset: 0;
@@ -580,7 +601,6 @@
       transition: opacity 0.12s linear;
     }
 
-    /* Subtle HUD Overlay on Canvas */
     .stage-hud-top {
       position: absolute;
       top: 12px;
@@ -620,7 +640,6 @@
     }
     .hud-reset-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
 
-    /* Draggable, 3D-Tiltable Signboard Overlay */
     .sign-draggable {
       position: relative;
       z-index: 5;
@@ -636,7 +655,6 @@
 
     .sign-draggable:active { cursor: grabbing; }
 
-    /* Backing Styles */
     .backing-none {
       background: transparent;
       border: 1px dashed rgba(255, 255, 255, 0.12);
@@ -687,7 +705,6 @@
       transition: color 0.2s ease, text-shadow 0.2s ease;
     }
 
-    /* Stage Bottom Telemetry Strip: Visibility Guide & Dimensions */
     .stage-telemetry {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -720,7 +737,6 @@
 
     .tel-cell strong.gold-val { color: var(--gold-bright); }
 
-    /* Live Viewing-Distance Visibility Banner below Stage */
     .visibility-bar {
       background: var(--onyx-900);
       border: 1px solid var(--line-dark);
@@ -781,7 +797,6 @@
       flex-direction: column;
     }
 
-    /* Console Section Tabs */
     .console-tabs {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -806,9 +821,7 @@
       background: rgba(230, 176, 50, 0.06);
     }
 
-    .console-body {
-      padding: 20px;
-    }
+    .console-body { padding: 20px; }
 
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -846,7 +859,6 @@
     }
     .studio-input:focus { border-color: var(--gold); }
 
-    /* 8 Signage Font Picker Grid */
     .font-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -887,7 +899,6 @@
       color: var(--muted-light);
     }
 
-    /* Segmented Pill Controls */
     .seg-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -918,7 +929,6 @@
       cursor: pointer;
     }
 
-    /* Board Type Selector Cards */
     .board-type-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -955,7 +965,6 @@
 
     .btype-btn.active span { color: var(--gold-bright); }
 
-    /* LED Color Swatches */
     .swatch-grid {
       display: flex;
       flex-wrap: wrap;
@@ -977,7 +986,6 @@
       box-shadow: 0 0 12px currentColor;
     }
 
-    /* Dimensions & Estimator Inputs */
     .dim-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1033,7 +1041,6 @@
     .addon-left input { accent-color: var(--gold); width: 15px; height: 15px; cursor: pointer; }
     .addon-cost { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold-bright); }
 
-    /* Live ₹ INR Estimator Summary Dock */
     .estimate-dock {
       padding: 18px 20px 20px;
       border-top: 1px solid rgba(230, 176, 50, 0.35);
@@ -1219,12 +1226,12 @@
     }
 
     /* ==========================================================================
-       EMAIL DESIGN MODAL (DIRECT TO signboardsuhana@gmail.com)
+       EMAIL DESIGN MODAL (WITH ATTACHED DESIGN IMAGE PREVIEW)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 8, 0.82);
+      background: rgba(5, 6, 8, 0.84);
       backdrop-filter: blur(5px);
       z-index: 1050;
       display: flex;
@@ -1239,7 +1246,7 @@
 
     .design-modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--onyx-900);
@@ -1255,6 +1262,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 5;
     }
 
     .modal-head h3 { font-size: 1.15rem; color: #FFFFFF; }
@@ -1269,18 +1279,61 @@
       font-size: 1.2rem;
     }
 
-    .modal-body { padding: 22px; }
+    .modal-body { padding: 20px 22px 24px; }
+
+    .modal-preview-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 176, 50, 0.32);
+      background: #07080B;
+      margin-bottom: 14px;
+    }
+
+    .modal-preview-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+
+    .attach-bar {
+      padding: 9px 12px;
+      background: var(--onyx-950);
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+    }
+
+    .attach-ok { color: #86EFAC; }
+    .attach-file-meta { color: var(--muted-light); }
+
+    .file-proto-warn {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      background: rgba(230, 176, 50, 0.14);
+      border: 1px solid rgba(230, 176, 50, 0.45);
+      color: #FDE68A;
+      font-size: 0.8rem;
+      line-height: 1.48;
+    }
+    .file-proto-warn.show { display: block; }
 
     .design-summary-box {
       background: var(--onyx-950);
       border: 1px solid var(--line-dark);
       border-radius: 9px;
-      padding: 14px;
+      padding: 12px 14px;
       margin-bottom: 16px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #D2D5DD;
-      line-height: 1.6;
+      line-height: 1.55;
       white-space: pre-line;
     }
 
@@ -1342,6 +1395,14 @@
   </style>
 </head>
 <body>
+
+  <!-- SENT SUCCESS BANNER (Shown when FormSubmit redirects back after email + image delivery) -->
+  <div class="sent-banner" id="sentBanner" role="status">
+    <div class="container sent-banner-inner">
+      <span>Design mockup image &amp; specifications have been emailed to Suhana Sign Board (signboardsuhana@gmail.com). Our team will call you shortly!</span>
+      <button type="button" class="sent-banner-close" onclick="document.getElementById('sentBanner').classList.remove('show')">Dismiss ×</button>
+    </div>
+  </div>
 
   <!-- TOP INFO BAR -->
   <div class="topbar">
@@ -1418,7 +1479,7 @@
       <div>
         <div class="section-tag tag-dark">Interactive Visualizer &amp; ₹ INR Sq.Ft Calculator</div>
         <h1>Live Signboard <span>Studio.</span></h1>
-        <p>Upload your own shopfront photo, drag and tilt your glowing 3D / Neon / ACP board onto your wall, check night visibility, and email your exact design directly to our Pari Chowk workshop.</p>
+        <p>Upload your own shopfront photo, drag and tilt your glowing 3D / Neon / ACP board onto your wall, check night visibility, and email your exact design image &amp; specs directly to our Pari Chowk workshop.</p>
       </div>
 
       <div class="studio-top-actions">
@@ -1786,8 +1847,8 @@
           <div class="tip-row">
             <span class="tip-num">03</span>
             <div>
-              <h4>Email Your Exact Spec Sheet</h4>
-              <p>Enter your approximate Width × Height to view the live ₹ INR range, then click <strong>Email This Design</strong> so we prepare your exact factory quote &amp; free site visit.</p>
+              <h4>Email Your Design Image &amp; Spec Sheet</h4>
+              <p>Enter your approximate Width × Height to view the live ₹ INR range, then click <strong>Email This Design</strong> so we receive your mockup photo and specs directly in Gmail.</p>
             </div>
           </div>
         </div>
@@ -1894,26 +1955,60 @@
     </div>
   </footer>
 
-  <!-- 1-CLICK "EMAIL THIS DESIGN" MODAL (DIRECT TO signboardsuhana@gmail.com) -->
+  <!-- 1-CLICK "EMAIL THIS DESIGN" MODAL (MULTIPART POST WITH ATTACHED IMAGE TO signboardsuhana@gmail.com) -->
   <div class="modal-backdrop" id="designModalBackdrop" onclick="if(event.target===this) closeDesignModal()">
     <div class="design-modal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
       <div class="modal-head">
         <div>
           <h3 id="dmTitle">Email This Design to Suhana Sign Board</h3>
-          <p>Your custom studio specs will be sent straight to signboardsuhana@gmail.com</p>
+          <p>Sends your mockup image &amp; exact specs directly to signboardsuhana@gmail.com</p>
         </div>
         <button class="modal-close" onclick="closeDesignModal()" aria-label="Close">×</button>
       </div>
 
       <div class="modal-body">
+        <!-- Live Preview of the Attached Mockup Image -->
+        <div class="modal-preview-wrap">
+          <img id="modalMockupPreview" src="" alt="Your Custom Signboard Design Preview" />
+          <div class="attach-bar">
+            <span class="attach-ok" id="attachStatusLabel">Preparing mockup image...</span>
+            <span class="attach-file-meta" id="attachFileMeta">JPG Attachment</span>
+          </div>
+        </div>
+
+        <!-- Warning shown ONLY if opened directly via file:// -->
+        <div class="file-proto-warn" id="fileProtoWarn">
+          <strong>Local File Mode Detected:</strong> Email delivery requires your site to be opened from a web server (e.g. <code>https://suhanasignboard.in</code> or Live Server <code>http://localhost</code>). On your live domain, this form emails the attached design image directly to Gmail.
+        </div>
+
         <div class="design-summary-box" id="modalDesignSummary"></div>
 
-        <form id="studioEmailForm">
+        <!-- Standard Multipart FormSubmit POST (Supports Real Image Attachment!) -->
+        <form
+          id="studioEmailForm"
+          action="https://formsubmit.co/signboardsuhana@gmail.com"
+          method="POST"
+          enctype="multipart/form-data"
+        >
           <input type="hidden" name="_subject" value="New Live Studio Signboard Design — Suhana Sign Board" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" id="hiddenSpecPayload" name="Studio Design Specifications" value="" />
-          <input type="hidden" id="hiddenEstimatePayload" name="Studio Estimate Range (INR)" value="" />
+          <input type="hidden" id="formNextUrl" name="_next" value="https://suhanasignboard.in/studio.html?design_sent=1" />
+
+          <!-- Individual Clean Spec Fields for Gmail Table -->
+          <input type="hidden" id="hidBrandText" name="Brand Text" value="" />
+          <input type="hidden" id="hidTagline" name="Sub-Tagline" value="" />
+          <input type="hidden" id="hidBoardType" name="Signboard Type" value="" />
+          <input type="hidden" id="hidFontStyle" name="Font Style" value="" />
+          <input type="hidden" id="hidLedColor" name="LED Glow Color" value="" />
+          <input type="hidden" id="hidBacking" name="Backing Panel" value="" />
+          <input type="hidden" id="hidDimensions" name="Board Dimensions" value="" />
+          <input type="hidden" id="hidLetterHeight" name="Letter Height & Visibility" value="" />
+          <input type="hidden" id="hidAddons" name="Selected Add-Ons" value="" />
+          <input type="hidden" id="hidEstimate" name="Studio Estimate Range (INR)" value="" />
+
+          <!-- Real File Input Populated Programmatically With the Canvas Mockup JPG -->
+          <input type="file" id="designAttachmentInput" name="attachment" accept="image/jpeg, image/png" style="display:none;" />
 
           <div class="field">
             <label for="cName">Your Name *</label>
@@ -1932,14 +2027,19 @@
             <textarea id="cNote" name="Customer Notes" placeholder="Preferred date for free site visit or logo details..."></textarea>
           </div>
 
-          <button type="submit" id="studioSubmitBtn" class="btn btn-gold" style="width:100%;">Send Design &amp; Request Quote →</button>
+          <button type="submit" id="studioSubmitBtn" class="btn btn-gold" style="width:100%;">Send Design Image &amp; Specs to Email →</button>
           <div id="studioFormStatus" class="status-msg"></div>
+
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline-light" style="flex:1; height:40px; font-size:0.8rem;" onclick="downloadSnapshot()">Download Image</button>
+            <a id="modalWaFallback" href="https://wa.me/919045389599" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1; height:40px; font-size:0.8rem;">Send via WhatsApp</a>
+          </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- INBUILT JAVASCRIPT — FULL STUDIO ENGINE, DRAG, SNAPSHOT PNG & ESTIMATOR -->
+  <!-- INBUILT JAVASCRIPT — FULL STUDIO ENGINE, CANVAS MOCKUP ATTACHMENT & ESTIMATOR -->
   <script>
     /* ========================================================================
        EDITABLE WORKSHOP RATE CONFIG (₹ INR per sq.ft — Update Anytime Here)
@@ -1954,6 +2054,25 @@
       addonSamsungPerSqFt: 95,
       addonInstallFlat: 1500
     };
+
+    const BACKING_LABELS = {
+      'backing-acp': 'Matte Black ACP',
+      'backing-goldframe': 'Gold Border ACP',
+      'backing-clear': 'Clear Acrylic',
+      'backing-none': 'No Backing (Individual Letters)',
+      'backing-glowbox': 'Backlit Glow Box'
+    };
+
+    // 0. Show Success Toast if returned from FormSubmit redirect (?design_sent=1)
+    (function checkSentRedirect() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('design_sent') === '1') {
+        document.getElementById('sentBanner').classList.add('show');
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      }
+    })();
 
     // 1. Dynamic Year & Mobile Menu
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -1984,7 +2103,7 @@
       tiltY: 0,
       posX: 0,
       posY: 0,
-      ambient: 20, // 0 = pitch midnight, 100 = bright daylight
+      ambient: 20,
       unit: 'ft',
       width: 10,
       height: 3,
@@ -2047,7 +2166,6 @@
 
     // 4. Master Visual & Estimator Renderer
     function getGlowIntensity() {
-      // Strongest glow at night (ambient=0), subtle realistic look in full daylight (ambient=100)
       return Math.max(0.08, 1 - (state.ambient / 105));
     }
 
@@ -2056,11 +2174,7 @@
       const h = Math.max(0.5, parseFloat(state.height) || 1);
       const wFt = state.unit === 'in' ? w / 12 : w;
       const hFt = state.unit === 'in' ? h / 12 : h;
-      return {
-        w, h,
-        wFt, hFt,
-        sqft: Math.max(1, wFt * hFt)
-      };
+      return { w, h, wFt, hFt, sqft: Math.max(1, wFt * hFt) };
     }
 
     function computeEstimate() {
@@ -2083,15 +2197,20 @@
       const low = Math.round((subtotal * 0.92) / 100) * 100;
       const high = Math.round((subtotal * 1.12) / 100) * 100;
       return {
-        sqft,
-        low,
-        high,
+        sqft, low, high,
         formatted: `₹${low.toLocaleString('en-IN')} – ₹${high.toLocaleString('en-IN')}`
       };
     }
 
+    function getSelectedAddonsList() {
+      const addons = [];
+      if (addonAcp.checked && state.boardType !== 'glow') addons.push('4mm ACP Backing Frame');
+      if (addonSamsung.checked) addons.push('IP67 Samsung/Osram LEDs');
+      if (addonInstall.checked) addons.push('Greater Noida / NCR Installation');
+      return addons;
+    }
+
     function renderStudio() {
-      // Text & Typography
       const displayMain = state.text.trim() || 'YOUR BRAND';
       signMainWord.textContent = displayMain;
       signMainWord.style.fontFamily = state.fontFamily;
@@ -2102,7 +2221,6 @@
       signTagline.textContent = displayTag;
       signTagline.style.display = displayTag ? 'block' : 'none';
 
-      // Ambient Day <-> Night curtain
       const darkness = Math.max(0, (100 - state.ambient) / 100) * 0.74;
       nightCurtain.style.opacity = darkness.toFixed(2);
       if (state.ambient > 70) {
@@ -2113,15 +2231,12 @@
         stageModeChip.textContent = 'NIGHT GLOW · DRAG SIGN TO POSITION';
       }
 
-      // Backing Panel Class
       const activeBacking = state.boardType === 'glow' ? 'backing-glowbox' : state.backing;
       signDraggable.className = `sign-draggable ${activeBacking}`;
 
-      // Transform (Drag position + Scale + 3D Perspective Tilt)
       signDraggable.style.transform =
         `translate3d(${state.posX}px, ${state.posY}px, 0) scale(${state.scale}) rotateX(${state.tiltX}deg) rotateY(${state.tiltY}deg)`;
 
-      // Realistic Signboard Illumination Effects
       const g = getGlowIntensity();
       const c = state.ledColor;
       const dir = state.tiltY >= 0 ? -1 : 1;
@@ -2163,7 +2278,6 @@
         signTagline.style.textShadow = 'none';
       }
 
-      // Visibility & Distance Guide Calculation
       const lh = state.letterHeightIn;
       const distLow = Math.round(lh * 8.5);
       const distHigh = Math.round(lh * 10.5);
@@ -2184,7 +2298,6 @@
         visRoadTag.textContent = 'Highway / Rooftop';
       }
 
-      // Dimensions & Live ₹ INR Estimate
       const dims = computeSqFt();
       const est = computeEstimate();
       const unitStr = state.unit;
@@ -2193,24 +2306,24 @@
       estSqftTag.textContent = `${dims.sqft.toFixed(1)} sq.ft`;
       estPriceRange.textContent = est.formatted;
 
-      // Update WhatsApp Share URL dynamically
-      const waText = encodeURIComponent(buildDesignSpecSummary(true));
-      studioWaBtn.href = `https://wa.me/919045389599?text=${waText}`;
+      const waUrl = `https://wa.me/919045389599?text=${encodeURIComponent(buildDesignSpecSummary(true))}`;
+      studioWaBtn.href = waUrl;
+      const modalWaFallback = document.getElementById('modalWaFallback');
+      if (modalWaFallback) modalWaFallback.href = waUrl;
     }
 
     function buildDesignSpecSummary(forWhatsApp = false) {
       const dims = computeSqFt();
       const est = computeEstimate();
-      const addons = [];
-      if (addonAcp.checked && state.boardType !== 'glow') addons.push('4mm ACP Backing Frame');
-      if (addonSamsung.checked) addons.push('IP67 Samsung/Osram LEDs');
-      if (addonInstall.checked) addons.push('Greater Noida / NCR Installation');
+      const addons = getSelectedAddonsList();
+      const activeBacking = state.boardType === 'glow' ? 'backing-glowbox' : state.backing;
 
       const lines = [
         forWhatsApp ? 'Hi Suhana Sign Board, I designed this signboard in your Live Studio:' : 'CUSTOM STUDIO DESIGN SPECS:',
         `• Brand Text: ${state.text.trim() || 'Not specified'}`,
         state.tagline.trim() ? `• Tagline: ${state.tagline.trim()}` : null,
         `• Signboard Type: ${STUDIO_RATES[state.boardType].label}`,
+        `• Backing Panel: ${BACKING_LABELS[activeBacking] || activeBacking}`,
         `• Font Style: ${state.fontName} (${state.textCase})`,
         `• LED Glow Color: ${state.ledColorName}`,
         `• Dimensions: ${dims.w} ${state.unit} × ${dims.h} ${state.unit} (${dims.sqft.toFixed(1)} sq.ft)`,
@@ -2316,7 +2429,6 @@
       renderStudio();
     });
 
-    // Unit Toggle (Feet / Inches)
     document.querySelectorAll('#unitRow .seg-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const newUnit = btn.dataset.unit;
@@ -2361,7 +2473,7 @@
 
     [addonAcp, addonSamsung, addonInstall].forEach(cb => cb.addEventListener('change', renderStudio));
 
-    // 6. Scene Switcher & Upload Your Own Shop Photo (100% Client-Side)
+    // 6. Scene Switcher & Upload Your Own Shop Photo
     document.querySelectorAll('#scenePills .scene-btn[data-scene]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#scenePills .scene-btn[data-scene]').forEach(b => b.classList.remove('active'));
@@ -2400,7 +2512,7 @@
       }
     }
 
-    // 7. Drag Signboard Overlay Smoothly Anywhere on Shop Photo (Mouse + Touch)
+    // 7. Drag Signboard Overlay Smoothly Anywhere on Shop Photo
     let isDraggingSign = false;
     let dragOriginX = 0;
     let dragOriginY = 0;
@@ -2451,8 +2563,19 @@
       renderStudio();
     }
 
-    // 8. Save Mockup Snapshot as PNG (Client-side HTML5 Canvas Export)
-    function downloadSnapshot() {
+    // 8. Unified Canvas Mockup Renderer (Used by BOTH Save PNG & Email Attachment!)
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function renderMockupCanvas() {
       const w = 1280;
       const h = 800;
       const c = document.createElement('canvas');
@@ -2460,7 +2583,7 @@
       c.height = h;
       const ctx = c.getContext('2d');
 
-      // Background
+      // Background: Uploaded Shop Photo OR Studio Wall
       if (state.hasUploadedPhoto && uploadedPhoto.naturalWidth) {
         const imgRatio = uploadedPhoto.naturalWidth / uploadedPhoto.naturalHeight;
         const canvasRatio = w / h;
@@ -2483,31 +2606,42 @@
         ctx.fillRect(0, 0, w, h);
       }
 
-      // Ambient darkness overlay
+      // Ambient Day <-> Night Darkness Overlay
       const darkness = Math.max(0, (100 - state.ambient) / 100) * 0.72;
       ctx.fillStyle = `rgba(4, 6, 12, ${darkness})`;
       ctx.fillRect(0, 0, w, h);
 
-      // Position relative to stage
+      // Map Dragged Position from Live Stage onto 1280x800 Canvas
       const stageRect = canvasStage.getBoundingClientRect();
       const cx = w / 2 + (state.posX / Math.max(1, stageRect.width)) * w;
       const cy = h / 2 + (state.posY / Math.max(1, stageRect.height)) * h;
 
-      // Format text
+      // Format Text
       let mainTxt = state.text.trim() || 'YOUR BRAND';
       if (state.textCase === 'uppercase') mainTxt = mainTxt.toUpperCase();
       else if (state.textCase === 'capitalize') mainTxt = mainTxt.replace(/\b\w/g, ch => ch.toUpperCase());
 
       const fontSize = Math.round(78 * state.scale);
+      ctx.save();
+      ctx.translate(cx, cy);
+      // Approximate 3D perspective tilt on 2D canvas
+      const scaleX = Math.max(0.75, Math.cos((state.tiltY * Math.PI) / 180));
+      const skewY = Math.sin((state.tiltY * Math.PI) / 180) * 0.12;
+      const scaleY = Math.max(0.82, Math.cos((state.tiltX * Math.PI) / 180));
+      ctx.transform(scaleX, skewY, 0, scaleY, 0, 0);
+
       ctx.font = `800 ${fontSize}px ${state.fontFamily}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      if ('letterSpacing' in ctx) {
+        ctx.letterSpacing = `${Math.round(state.letterSpacing * fontSize)}px`;
+      }
 
       const metrics = ctx.measureText(mainTxt);
       const boxW = Math.min(w * 0.88, Math.max(320, metrics.width + 130));
       const boxH = state.tagline.trim() ? fontSize + 108 : fontSize + 68;
 
-      // Optional backing board
+      // Backing Panel
       if (state.boardType === 'glow' || state.backing !== 'backing-none') {
         ctx.save();
         if (state.boardType === 'glow') {
@@ -2523,65 +2657,135 @@
           ctx.strokeStyle = state.backing === 'backing-goldframe' ? '#E6B032' : 'rgba(255,255,255,0.22)';
           ctx.lineWidth = state.backing === 'backing-goldframe' ? 4 : 2;
         }
-        ctx.beginPath();
-        ctx.roundRect(cx - boxW / 2, cy - boxH / 2, boxW, boxH, 12);
+        drawRoundedRect(ctx, -boxW / 2, -boxH / 2, boxW, boxH, 12);
         ctx.fill();
         ctx.stroke();
         ctx.restore();
       }
 
-      // Draw Main Sign Text with LED Glow
+      // Main Illuminated Sign Text
       const g = getGlowIntensity();
       ctx.save();
       if (state.boardType === 'glow') {
         ctx.fillStyle = '#121317';
       } else {
         ctx.shadowColor = state.ledColor;
-        ctx.shadowBlur = Math.round(38 * g);
+        ctx.shadowBlur = Math.round(40 * g);
         ctx.fillStyle = state.boardType === 'neon' ? state.ledColor : (state.boardType === 'ss-gold' ? '#F7CE68' : '#FFFFFF');
       }
-      const textY = state.tagline.trim() ? cy - 16 : cy;
-      ctx.fillText(mainTxt, cx, textY);
+      const textY = state.tagline.trim() ? -16 : 0;
+      ctx.fillText(mainTxt, 0, textY);
 
       if (state.tagline.trim()) {
         ctx.font = `700 ${Math.round(18 * state.scale)}px Manrope, sans-serif`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
         ctx.shadowBlur = Math.round(12 * g);
         ctx.fillStyle = state.boardType === 'glow' ? '#8A5E04' : '#F7CE68';
-        ctx.fillText(state.tagline.trim().toUpperCase(), cx, cy + fontSize * 0.56);
+        ctx.fillText(state.tagline.trim().toUpperCase(), 0, fontSize * 0.56);
       }
       ctx.restore();
+      ctx.restore();
 
-      // Subtle watermark footer bar
-      ctx.fillStyle = 'rgba(9, 10, 13, 0.82)';
+      // Spec Watermark Footer Strip
+      ctx.fillStyle = 'rgba(9, 10, 13, 0.86)';
       ctx.fillRect(0, h - 46, w, 46);
       ctx.fillStyle = '#F7CE68';
       ctx.font = '600 15px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
-      ctx.fillText(`SUHANA SIGN BOARD  |  ${STUDIO_RATES[state.boardType].label.toUpperCase()}  |  ${telDims.textContent}`, 24, h - 22);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`SUHANA SIGN BOARD  |  ${STUDIO_RATES[state.boardType].label.toUpperCase()}  |  ${telDims.textContent}`, 24, h - 23);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#E2E4EA';
-      ctx.fillText('suhanasignboard.in  ·  +91 9045389599', w - 24, h - 22);
+      ctx.fillText('suhanasignboard.in  ·  +91 9045389599', w - 24, h - 23);
 
+      return c;
+    }
+
+    function downloadSnapshot() {
+      const c = renderMockupCanvas();
       const link = document.createElement('a');
       link.download = `suhana-signboard-mockup.png`;
       link.href = c.toDataURL('image/png');
       link.click();
     }
 
-    // 9. Email Design Modal (Direct to signboardsuhana@gmail.com)
+    // 9. Email Design Modal + Real JPG File Attachment to signboardsuhana@gmail.com
     const designModalBackdrop = document.getElementById('designModalBackdrop');
+    const modalMockupPreview = document.getElementById('modalMockupPreview');
+    const attachStatusLabel = document.getElementById('attachStatusLabel');
+    const attachFileMeta = document.getElementById('attachFileMeta');
     const modalDesignSummary = document.getElementById('modalDesignSummary');
-    const hiddenSpecPayload = document.getElementById('hiddenSpecPayload');
-    const hiddenEstimatePayload = document.getElementById('hiddenEstimatePayload');
+    const designAttachmentInput = document.getElementById('designAttachmentInput');
+    const studioEmailForm = document.getElementById('studioEmailForm');
+    const fileProtoWarn = document.getElementById('fileProtoWarn');
+    const formNextUrl = document.getElementById('formNextUrl');
+
+    let isAttachmentReady = false;
+
+    function attachMockupFileToForm() {
+      return new Promise(resolve => {
+        isAttachmentReady = false;
+        attachStatusLabel.textContent = 'Generating design mockup image...';
+        const canvas = renderMockupCanvas();
+
+        // Preview immediately in modal
+        modalMockupPreview.src = canvas.toDataURL('image/jpeg', 0.88);
+
+        canvas.toBlob(blob => {
+          if (blob && typeof DataTransfer !== 'undefined') {
+            const safeBrand = (state.text.trim() || 'design').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+            const fileName = `suhana-studio-${safeBrand}.jpg`;
+            const file = new File([blob], fileName, { type: 'image/jpeg', lastModified: Date.now() });
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            designAttachmentInput.files = dt.files;
+
+            const sizeKB = Math.max(1, Math.round(blob.size / 1024));
+            attachStatusLabel.textContent = '✓ Design Mockup Image Attached';
+            attachFileMeta.textContent = `${fileName} (${sizeKB} KB)`;
+            isAttachmentReady = true;
+          } else {
+            attachStatusLabel.textContent = 'Specs ready (tap Download Image to save copy)';
+            attachFileMeta.textContent = 'Text Specs Attached';
+          }
+          resolve();
+        }, 'image/jpeg', 0.88);
+      });
+    }
+
+    function populateHiddenSpecFields() {
+      const dims = computeSqFt();
+      const est = computeEstimate();
+      const addons = getSelectedAddonsList();
+      const activeBacking = state.boardType === 'glow' ? 'backing-glowbox' : state.backing;
+
+      document.getElementById('hidBrandText').value = state.text.trim() || 'Not specified';
+      document.getElementById('hidTagline').value = state.tagline.trim() || 'None';
+      document.getElementById('hidBoardType').value = STUDIO_RATES[state.boardType].label;
+      document.getElementById('hidFontStyle').value = `${state.fontName} (${state.textCase})`;
+      document.getElementById('hidLedColor').value = state.ledColorName;
+      document.getElementById('hidBacking').value = BACKING_LABELS[activeBacking] || activeBacking;
+      document.getElementById('hidDimensions').value = `${dims.w} ${state.unit} × ${dims.h} ${state.unit} (${dims.sqft.toFixed(1)} sq.ft)`;
+      document.getElementById('hidLetterHeight').value = `${state.letterHeightIn} inches (~${Math.round(state.letterHeightIn * 10)} ft readability)`;
+      document.getElementById('hidAddons').value = addons.length ? addons.join(', ') : 'Standard Fabrication Only';
+      document.getElementById('hidEstimate').value = est.formatted;
+
+      // Dynamic return URL back to this exact studio page with confirmation flag
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        formNextUrl.value = `${window.location.origin}${window.location.pathname}?design_sent=1`;
+        fileProtoWarn.classList.remove('show');
+      } else {
+        formNextUrl.value = 'https://suhanasignboard.in/studio.html?design_sent=1';
+        fileProtoWarn.classList.add('show');
+      }
+    }
 
     function openDesignModal() {
-      const summary = buildDesignSpecSummary(false);
-      const est = computeEstimate();
-      modalDesignSummary.textContent = summary;
-      hiddenSpecPayload.value = summary;
-      hiddenEstimatePayload.value = est.formatted;
+      modalDesignSummary.textContent = buildDesignSpecSummary(false);
+      populateHiddenSpecFields();
       designModalBackdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
+      attachMockupFileToForm();
     }
 
     function closeDesignModal() {
@@ -2596,34 +2800,28 @@
       }
     });
 
-    document.getElementById('studioEmailForm').addEventListener('submit', async function(e) {
+    studioEmailForm.addEventListener('submit', async function(e) {
       e.preventDefault();
       const btn = document.getElementById('studioSubmitBtn');
       const status = document.getElementById('studioFormStatus');
+
+      if (window.location.protocol === 'file:') {
+        status.className = 'status-msg err';
+        status.textContent = 'Cannot email directly from file://. Upload studio.html to your website (suhanasignboard.in) or run via Live Server — or tap "Download Image" and "Send via WhatsApp" below.';
+        return;
+      }
+
       btn.disabled = true;
-      btn.textContent = 'Sending Design Specs...';
+      btn.textContent = 'Uploading Design Image & Sending...';
       status.className = 'status-msg';
 
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/signboardsuhana@gmail.com', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(this)
-        });
-        if (res.ok) {
-          status.className = 'status-msg ok';
-          status.textContent = 'Design emailed to Suhana Sign Board! Our Pari Chowk team will reach out with your final quote.';
-          this.reset();
-        } else {
-          throw new Error();
-        }
-      } catch {
-        status.className = 'status-msg err';
-        status.textContent = 'Could not send right now. Please tap "Send Design Specs on WhatsApp" or call +91 9045389599.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send Design & Request Quote →';
+      populateHiddenSpecFields();
+      if (!isAttachmentReady || !designAttachmentInput.files.length) {
+        await attachMockupFileToForm();
       }
+
+      // Submit natively as multipart/form-data so FormSubmit attaches the JPG to Gmail!
+      this.submit();
     });
 
     // Initial render
