@@ -8,7 +8,7 @@
   <!-- Primary SEO Meta Tags -->
   <title>Products &amp; Services | Suhana Sign Board — Complete Signage Catalog in Greater Noida</title>
   <meta name="description" content="Explore all 10 signage categories and 40 custom signboard styles manufactured in-house by Suhana Sign Board at Pari Chowk, Greater Noida: 3D Acrylic LED, Custom Neon, SS Name Plates, ACP Boards, LED Standees, Running Boards, Clip-On Displays, Lollipop Signs, GST Plates &amp; Pylons. Call +91 9045389599." />
-  <meta name="keywords" content="Suhana Sign Board Products, 3D Acrylic LED Letters Greater Noida, Custom Neon Signs Pari Chowk, SS Name Plates, House Name Plate Greater Noida, Steel Letters with Light, ACP Sign Board, Glow Sign Flex Board, Digital LED Standee Noida, RGB Running LED Board, Clip On Display Frame, Fabric Sign Board, Lollipop Flange Sign, GST Verification Plate, Sun Board Vinyl Print, UV Print Acrylic Sheet, Commercial Pylon Delhi NCR" />
+  <meta name="keywords" content="Suhana Sign Board Products, 3D Acrylic LED Letters Greater Noida, Custom Neon Signs Pari Chowk, SS Name Plates, House Name Plate Greater Noida, Steel Letters with Light, ACP Sign Board, Glow Sign Flex Board, Digital LED Standee Noida, RGB Running LED Board, Clip On Display Frame, Fabric Sign Board, Lollipop Flange Sign, GST Verification Plate, Sun Board Vinyl Print, UV Print Acrylic Sheet, Commercial Pylon Delhi NCR, HiLight Samsung IP68 LED, ORCA 3 SMD LED Module, HiLight SMPS" />
   <meta name="author" content="Suhana Sign Board" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://suhanasignboard.in/products.html" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://suhanasignboard.in/products.html" />
   <meta property="og:title" content="Signage Catalog &amp; Services | Suhana Sign Board Greater Noida" />
-  <meta property="og:description" content="Visual catalog of all 10 commercial signage categories &amp; 40 sub-products plus turnkey site survey, CNC fabrication &amp; NCR installation." />
+  <meta property="og:description" content="Visual catalog of all 10 commercial signage categories &amp; 40 sub-products plus genuine HiLight &amp; ORCA LED components, CNC fabrication &amp; NCR installation." />
   <meta property="og:image" content="https://suhanasignboard.in/logo.png" />
 
   <!-- Favicon -->
@@ -729,7 +729,7 @@
     .results-status-inner strong { color: var(--gold-bright); }
 
     /* ==========================================================================
-       5. 10 MAIN CATEGORY SECTIONS WITH ALL 40 SUB-PRODUCT PHOTO CARDS
+       5. 10 MAIN CATEGORY SECTIONS WITH ALL 40 SUB-PRODUCT PHOTO CARDS + SLIDER
        ========================================================================== */
     .cat-band {
       padding: 74px 0;
@@ -860,7 +860,7 @@
       transform: scaleX(0);
       transform-origin: left;
       transition: transform 0.32s var(--ease);
-      z-index: 4;
+      z-index: 6;
     }
 
     .sub-card:hover::before { transform: scaleX(1); }
@@ -880,17 +880,24 @@
       aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--onyx-900);
-      cursor: pointer;
+      cursor: zoom-in;
     }
 
     .sub-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.58s var(--ease);
+      transition: transform 0.58s var(--ease), opacity 0.22s ease;
     }
 
-    .sub-card:hover .sub-photo img { transform: scale(1.07); }
+    /* When viewing an internal LED/SMPS component slide, keep full poster uncropped */
+    .sub-photo img.is-comp-img {
+      object-fit: contain;
+      background: #090A0D;
+      padding: 4px;
+    }
+
+    .sub-card:hover .sub-photo img:not(.is-comp-img) { transform: scale(1.07); }
 
     .sub-photo::after {
       content: "";
@@ -911,7 +918,7 @@
       position: absolute;
       top: 10px;
       left: 10px;
-      z-index: 2;
+      z-index: 3;
       padding: 4px 9px;
       border-radius: 5px;
       font-family: 'JetBrains Mono', monospace;
@@ -921,30 +928,97 @@
       letter-spacing: 0.04em;
       background: rgba(9, 10, 13, 0.84);
       color: #FFFFFF;
+      max-width: calc(100% - 20px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .sub-badge.gold { background: var(--gold); color: #090A0D; }
+    .sub-badge.comp-tag { background: rgba(9, 10, 13, 0.9); color: var(--gold-bright); border: 1px solid rgba(230, 176, 50, 0.5); }
+
+    /* Non-Intrusive Card Photo Slidebar Controls (Prev/Next + Dots) */
+    .card-slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(9, 10, 13, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      line-height: 1;
+      opacity: 0.85;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+    .card-slide-arrow.prev { left: 8px; }
+    .card-slide-arrow.next { right: 8px; }
+    .card-slide-arrow:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #090A0D;
+      opacity: 1;
+    }
+
+    .card-slide-dots {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(9, 10, 13, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .c-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .c-dot.active {
+      width: 16px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+    }
 
     .sub-quick-eye {
       position: absolute;
       right: 10px;
       bottom: 10px;
-      z-index: 2;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 5px 10px;
       border-radius: 5px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.62rem;
       font-weight: 600;
       text-transform: uppercase;
-      background: rgba(9, 10, 13, 0.84);
+      background: rgba(9, 10, 13, 0.86);
       color: var(--gold-bright);
       border: 1px solid rgba(230, 176, 50, 0.38);
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
     }
 
-    .sub-card:hover .sub-quick-eye { opacity: 1; transform: translateY(0); }
+    .sub-card:hover .sub-quick-eye,
+    .comp-card:hover .sub-quick-eye { opacity: 1; transform: translateY(0); }
 
     .sub-body {
       padding: 18px;
@@ -955,15 +1029,61 @@
     }
 
     .sub-body h3 { font-size: 1.03rem; font-weight: 800; color: var(--ink-900); margin-bottom: 6px; }
-    .sub-body p { font-size: 0.83rem; color: var(--ink-500); line-height: 1.5; margin-bottom: 14px; }
+    .sub-body p { font-size: 0.83rem; color: var(--ink-500); line-height: 1.5; margin-bottom: 12px; }
 
     .sub-meta-line {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.67rem;
       color: var(--gold-ink);
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       display: block;
+    }
+
+    /* Compact Used Components Strip Inside Card Body */
+    .used-parts-box {
+      background: var(--stone);
+      border: 1px solid var(--line-light);
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+    .cat-band.tone-stone .used-parts-box { background: #F9F8F5; }
+
+    .used-parts-lbl {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-500);
+      margin-bottom: 5px;
+    }
+
+    .used-parts-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .part-chip {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--ink-900);
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: 4px;
+      padding: 2px 7px;
+      line-height: 1.35;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .part-chip:hover,
+    .part-chip.active-part {
+      border-color: var(--gold-deep);
+      background: #FEF3C7;
+      color: var(--gold-ink);
     }
 
     .sub-actions {
@@ -1012,6 +1132,160 @@
     .empty-catalog.show { display: block; }
     .empty-catalog h3 { font-size: 1.45rem; margin-bottom: 8px; }
     .empty-catalog p { color: var(--ink-500); margin-bottom: 22px; }
+
+    /* ==========================================================================
+       5B. GENUINE COMPONENTS WE USE INSIDE OUR SIGNBOARDS (SHOWCASE BAND)
+       ========================================================================== */
+    .components-section {
+      background: var(--onyx-950);
+      color: #FFFFFF;
+      padding: 86px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .components-section .section-lead { color: var(--muted-light); }
+
+    .comp-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .comp-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--onyx-900);
+      border: 1px solid rgba(230, 176, 50, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold-bright);
+    }
+
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .comp-card {
+      background: var(--onyx-900);
+      border: 1px solid var(--line-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .comp-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(230, 176, 50, 0.55);
+      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.8);
+    }
+
+    .comp-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #06070A;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      cursor: zoom-in;
+    }
+
+    .comp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .comp-card:hover .comp-media img { transform: scale(1.04); }
+
+    .comp-tag-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.61rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #090A0D;
+    }
+
+    .comp-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .comp-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .comp-body h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .comp-body p {
+      font-size: 0.81rem;
+      color: var(--muted-light);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .comp-used-in {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: #CBD0DB;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-dark);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .comp-used-in strong { color: var(--gold-bright); }
+
+    .comp-filter-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(230, 176, 50, 0.12);
+      border: 1px solid rgba(230, 176, 50, 0.35);
+      color: var(--gold-bright);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .comp-filter-btn:hover {
+      background: var(--gold);
+      color: #090A0D;
+    }
 
     /* ==========================================================================
        6. END-TO-END B2B SERVICES (DEEP ONYX BAND)
@@ -1094,7 +1368,7 @@
     }
 
     /* ==========================================================================
-       PRICE-FREE SUB-PRODUCT QUICK-VIEW MODAL
+       PRICE-FREE SUB-PRODUCT QUICK-VIEW MODAL + PRODUCT/COMPONENT SLIDER
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1114,8 +1388,8 @@
 
     .spec-modal {
       width: 100%;
-      max-width: 780px;
-      max-height: 90vh;
+      max-width: 820px;
+      max-height: 92vh;
       overflow-y: auto;
       background: var(--onyx-900);
       border: 1px solid rgba(230, 176, 50, 0.4);
@@ -1157,14 +1431,60 @@
     .modal-body {
       padding: 24px;
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
       gap: 24px;
       align-items: start;
     }
-    .modal-img-wrap { border-radius: 10px; overflow: hidden; border: 1px solid var(--line-dark); background: var(--onyx-950); }
-    .modal-img-wrap img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .modal-img-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: #06070A;
+      position: relative;
+    }
+    .modal-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #06070A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .modal-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-stage img.is-comp-img {
+      object-fit: contain;
+      padding: 6px;
+    }
+    .modal-slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(9, 10, 13, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      z-index: 3;
+      transition: all 0.2s ease;
+    }
+    .modal-slide-btn.prev { left: 10px; }
+    .modal-slide-btn.next { right: 10px; }
+    .modal-slide-btn:hover { background: var(--gold); border-color: var(--gold); color: #090A0D; }
+
     .modal-img-foot {
-      padding: 11px 14px;
+      padding: 10px 14px;
       background: var(--onyx-950);
       border-top: 1px solid var(--line-dark);
       font-family: 'JetBrains Mono', monospace;
@@ -1175,12 +1495,245 @@
       text-align: center;
     }
 
+    /* Modal Slidebar Thumbnails (Product + Component Photos) */
+    .modal-thumb-strip {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .modal-thumb-strip::-webkit-scrollbar { display: none; }
+
+    .m-thumb {
+      flex: 0 0 84px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--onyx-950);
+      border: 1.5px solid var(--line-dark);
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .m-thumb:hover { border-color: rgba(230, 176, 50, 0.55); }
+    .m-thumb.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(230, 176, 50, 0.45); }
+    .m-thumb img {
+      width: 100%;
+      height: 54px;
+      object-fit: cover;
+      background: #06070A;
+    }
+    .m-thumb img.is-comp-img { object-fit: contain; padding: 2px; }
+    .m-thumb span {
+      display: block;
+      padding: 4px 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: #D2D5DD;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-thumb.active span { color: var(--gold-bright); }
+
     .modal-desc { font-size: 0.91rem; color: #CBD0DB; margin-bottom: 18px; line-height: 1.65; }
     .modal-spec-list { border-top: 1px solid var(--line-dark); margin-bottom: 22px; }
     .ms-row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line-dark); font-size: 0.83rem; }
-    .ms-row span { color: var(--muted-light); }
+    .ms-row span { color: var(--muted-light); flex-shrink: 0; }
     .ms-row strong { color: #FFFFFF; text-align: right; font-weight: 600; }
+    .ms-row strong.comp-highlight { color: var(--gold-bright); }
     .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ==========================================================================
+       RESPONSIVE FULL-SCREEN IMAGE LIGHTBOX VIEWER (WORKS FOR ALL SECTIONS)
+       ========================================================================== */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1120;
+      background: rgba(5, 6, 8, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    .img-lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .ilb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(9, 10, 13, 0.92);
+      border-bottom: 1px solid var(--line-dark);
+      flex-shrink: 0;
+    }
+
+    .ilb-meta {
+      min-width: 0;
+    }
+
+    .ilb-counter {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .ilb-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: #E2E4EA;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ilb-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ilb-btn {
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ilb-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .ilb-btn.close-btn {
+      width: 38px;
+      padding: 0;
+      font-size: 1.35rem;
+    }
+
+    .ilb-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 64px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .ilb-stage.zoomed {
+      overflow: auto;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 20px;
+      touch-action: pan-x pan-y;
+    }
+
+    .ilb-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+      background: #06070A;
+      cursor: zoom-in;
+      transform: scale(0.96);
+      transition: transform 0.26s var(--ease);
+    }
+
+    .img-lightbox.open .ilb-img {
+      transform: scale(1);
+    }
+
+    .ilb-stage.zoomed .ilb-img {
+      max-width: none;
+      max-height: none;
+      width: min(1600px, 180vw);
+      margin: auto;
+      cursor: zoom-out;
+    }
+
+    .ilb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(17, 19, 24, 0.88);
+      border: 1px solid rgba(230, 176, 50, 0.4);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      transition: all 0.2s ease;
+    }
+
+    .ilb-nav.prev { left: 16px; }
+    .ilb-nav.next { right: 16px; }
+    .ilb-nav:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #090A0D;
+    }
+
+    .ilb-footer {
+      padding: 14px 20px;
+      background: rgba(9, 10, 13, 0.94);
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .ilb-caption {
+      font-size: 0.86rem;
+      color: #D2D5DD;
+      max-width: 680px;
+    }
+
+    .ilb-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     /* ==========================================================================
        SLIDE-OVER QUOTE DRAWER & FLOATING DOCK
@@ -1273,6 +1826,7 @@
       .nav-menu { gap: 18px; }
       .visual-jump-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .sub-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .components-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
@@ -1281,6 +1835,7 @@
       .menu-toggle { display: flex; }
       .visual-jump-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sub-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .components-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .modal-body { grid-template-columns: minmax(0, 1fr); }
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1291,6 +1846,7 @@
       .topbar { display: none; }
       .catalog-hero { padding: 32px 0 42px; }
       .cat-band { padding: 48px 0; }
+      .components-section { padding: 56px 0; }
       .cat-head-left { gap: 12px; }
       .cat-big-num { font-size: 1.65rem; padding: 8px 11px; }
       .band-quote-link { display: none; }
@@ -1309,7 +1865,7 @@
       }
       .sub-grid::-webkit-scrollbar { display: none; }
 
-      .sub-card { flex: 0 0 82%; scroll-snap-align: start; }
+      .sub-card { flex: 0 0 84%; scroll-snap-align: start; }
 
       body.filtered-mode .sub-grid.cols-4,
       body.filtered-mode .sub-grid.cols-3 {
@@ -1331,10 +1887,24 @@
       .visual-jump-grid::-webkit-scrollbar { display: none; }
       .jump-tile { flex: 0 0 212px; scroll-snap-align: start; }
 
+      .components-grid,
       .services-grid,
       .footer-grid { grid-template-columns: minmax(0, 1fr); }
       .brand-logo img { height: 34px; }
       .nav-actions .btn { height: 36px; padding: 0 14px; font-size: 0.8rem; }
+
+      /* Mobile Lightbox Tuning */
+      .ilb-header { padding: 11px 14px; }
+      .ilb-stage { padding: 12px 12px; }
+      .ilb-nav { width: 38px; height: 38px; font-size: 1.2rem; }
+      .ilb-nav.prev { left: 8px; }
+      .ilb-nav.next { right: 8px; }
+      .ilb-footer { padding: 12px 14px; }
+      .ilb-caption { font-size: 0.8rem; }
+      .ilb-foot-actions { width: 100%; }
+      .ilb-foot-actions .btn,
+      .ilb-foot-actions .ilb-btn { flex: 1; }
+      .sub-quick-eye { opacity: 0.92; transform: none; }
     }
   </style>
 </head>
@@ -1421,14 +1991,14 @@
           <div class="section-tag tag-dark">Visual Signage Catalog · Pari Chowk Workshop</div>
           <h1>See Every Signboard Style — <span>No Guesswork.</span></h1>
           <p class="hero-sub">
-            All 10 categories and 40 sub-products are displayed visually below. Search any board type and press Enter, or tap a category to explore.
+            All 10 categories and 40 sub-products are displayed visually below—tap any photo to view it full-screen, or slide illuminated cards to inspect the genuine HiLight &amp; ORCA LED components built inside.
           </p>
         </div>
 
         <div class="hero-search-box">
           <form id="catalogSearchForm" class="search-form" role="search">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" id="catalogSearch" class="catalog-search" placeholder="Search: Neon, House Plate, GST, Lollipop..." autocomplete="off" />
+            <input type="search" id="catalogSearch" class="catalog-search" placeholder="Search: Neon, House Plate, GST, HiLight, ORCA..." autocomplete="off" />
             <button type="button" class="search-clear-btn" id="searchClearBtn" onclick="resetCatalogView()" aria-label="Clear search">×</button>
             <button type="submit" class="search-submit-btn">Search</button>
           </form>
@@ -1437,7 +2007,7 @@
             <button type="button" onclick="quickSearch('Neon')">Neon</button>
             <button type="button" onclick="quickSearch('Name Plate')">Name Plate</button>
             <button type="button" onclick="quickSearch('GST')">GST Plate</button>
-            <button type="button" onclick="quickSearch('Standee')">Standee</button>
+            <button type="button" onclick="quickSearch('Samsung')">Samsung LED</button>
           </div>
         </div>
       </div>
@@ -1450,7 +2020,7 @@
             <span>All Categories</span>
             <span class="all-count" id="heroAllCount">40 Products</span>
           </button>
-          <span class="deck-caption">Showing all 40 signboard styles below · Tap any category tile to focus</span>
+          <span class="deck-caption">Showing all 40 signboard styles below · <a href="#genuine-components" style="color:var(--gold-bright); text-decoration:underline;">View Genuine LED &amp; SMPS Components Used ↓</a></span>
         </div>
 
         <div class="visual-jump-grid" id="visualJumpGrid"></div>
@@ -1488,6 +2058,25 @@
       </div>
     </div>
   </div>
+
+  <!-- 5B. GENUINE COMPONENTS WE USE INSIDE OUR SIGNBOARDS (7 ITEMS SHOWCASE) -->
+  <section class="components-section" id="genuine-components">
+    <div class="container">
+      <div class="comp-head-row reveal">
+        <div style="max-width:680px;">
+          <div class="section-tag tag-dark">What Goes Inside Every Board</div>
+          <h2 class="section-title">Genuine LED Modules, Strips &amp; SMPS We Use</h2>
+          <p class="section-lead">No unbranded local strips or weak transformers. Tap any component photo below to enlarge it full-screen and inspect every technical specification and warranty seal.</p>
+        </div>
+        <span class="comp-badge-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+          7 Verified Hardware Components
+        </span>
+      </div>
+
+      <div class="components-grid" id="componentsGrid"></div>
+    </div>
+  </section>
 
   <!-- 6. END-TO-END B2B SERVICES (DEEP ONYX) -->
   <section class="services-section" id="services">
@@ -1607,7 +2196,7 @@
     </div>
   </footer>
 
-  <!-- PRICE-FREE SUB-PRODUCT QUICK-VIEW MODAL -->
+  <!-- PRICE-FREE SUB-PRODUCT QUICK-VIEW MODAL WITH PRODUCT + COMPONENT SLIDEBAR -->
   <div class="modal-backdrop" id="specModalBackdrop" onclick="if(event.target===this) closeSpecModal()">
     <div class="spec-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
@@ -1618,10 +2207,20 @@
         <button class="modal-close" onclick="closeSpecModal()" aria-label="Close">×</button>
       </div>
       <div class="modal-body">
-        <div class="modal-img-wrap">
-          <img id="modalImg" src="" alt="" />
-          <div class="modal-img-foot">Custom Dimensions · Direct Workshop Build</div>
+        <div>
+          <div class="modal-img-wrap">
+            <div class="modal-stage" onclick="openLightboxFromModal()" title="Click to view full screen">
+              <button type="button" class="modal-slide-btn prev" id="modalPrevBtn" onclick="event.stopPropagation(); stepModalSlide(-1)" aria-label="Previous image">‹</button>
+              <img id="modalImg" src="" alt="" />
+              <button type="button" class="modal-slide-btn next" id="modalNextBtn" onclick="event.stopPropagation(); stepModalSlide(1)" aria-label="Next image">›</button>
+              <span class="sub-quick-eye" style="opacity:0.92; transform:none;">Tap to Enlarge</span>
+            </div>
+            <div class="modal-img-foot" id="modalImgFoot">Custom Dimensions · Direct Workshop Build</div>
+          </div>
+          <!-- Clickable Slidebar Thumbnails (Main Product + Used Component Photos) -->
+          <div class="modal-thumb-strip" id="modalThumbStrip"></div>
         </div>
+
         <div>
           <p class="modal-desc" id="modalDesc"></p>
           <div class="modal-spec-list" id="modalSpecs"></div>
@@ -1630,6 +2229,34 @@
             <a id="modalWaBtn" href="https://wa.me/919045389599" target="_blank" rel="noopener" class="btn btn-wa" style="height:42px; padding:0 16px; font-size:0.84rem;">WhatsApp</a>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESPONSIVE FULL-SCREEN IMAGE LIGHTBOX VIEWER (WORKS FOR ALL SECTIONS) -->
+  <div class="img-lightbox" id="imgLightbox" role="dialog" aria-modal="true" aria-label="Full Screen Image Viewer">
+    <div class="ilb-header">
+      <div class="ilb-meta">
+        <span class="ilb-counter" id="ilbCounter">IMAGE 1 / 1</span>
+        <span class="ilb-sub" id="ilbTitle">Image Preview</span>
+      </div>
+      <div class="ilb-top-actions">
+        <button type="button" class="ilb-btn" id="ilbZoomBtn" onclick="toggleLightboxZoom()">Zoom In</button>
+        <button type="button" class="ilb-btn close-btn" onclick="closeImageLightbox()" aria-label="Close Full Screen">×</button>
+      </div>
+    </div>
+
+    <div class="ilb-stage" id="ilbStage" onclick="if(event.target===this) closeImageLightbox()">
+      <button type="button" class="ilb-nav prev" id="ilbPrevBtn" onclick="event.stopPropagation(); stepImageLightbox(-1)" aria-label="Previous image">‹</button>
+      <img id="ilbImg" class="ilb-img" src="" alt="" onclick="event.stopPropagation(); toggleLightboxZoom()" />
+      <button type="button" class="ilb-nav next" id="ilbNextBtn" onclick="event.stopPropagation(); stepImageLightbox(1)" aria-label="Next image">›</button>
+    </div>
+
+    <div class="ilb-footer">
+      <span class="ilb-caption" id="ilbCaption"></span>
+      <div class="ilb-foot-actions">
+        <button type="button" class="ilb-btn" id="ilbSpecsBtn" style="display:none;">View Full Specs</button>
+        <button type="button" class="btn btn-gold" id="ilbQuoteBtn" style="height:38px; padding:0 16px; font-size:0.8rem;">Request Quote →</button>
       </div>
     </div>
   </div>
@@ -1693,7 +2320,7 @@
     </a>
   </div>
 
-  <!-- INBUILT JAVASCRIPT — ALL 40 EXACT LOCAL IMAGES MAPPED DIRECTLY FROM ROOT -->
+  <!-- INBUILT JAVASCRIPT — 40 PRODUCTS + 7 HARDWARE COMPONENTS + FULL-SCREEN LIGHTBOX -->
   <script>
     const imgPath = file => encodeURI(file);
 
@@ -1702,15 +2329,107 @@
     const mobileDrawer = document.getElementById('mobileDrawer');
     document.getElementById('menuToggle').addEventListener('click', () => {
       mobileDrawer.classList.toggle('open');
-      document.body.style.overflow = mobileDrawer.classList.contains('open') ? 'hidden' : '';
+      syncBodyScrollLock();
     });
     function closeMobileMenu() {
       mobileDrawer.classList.remove('open');
-      document.body.style.overflow = '';
+      syncBodyScrollLock();
     }
 
     /* ========================================================================
-       ALL 10 MAIN CATEGORIES & 40 INDIVIDUAL SUB-PRODUCTS (DIRECT FILENAMES)
+       7 GENUINE COMPONENTS USED INSIDE SUHANA SIGN BOARDS (ROOT .jpeg FILES)
+       ======================================================================== */
+    const HARDWARE_COMPONENTS = {
+      samsungLed: {
+        id: 'samsungLed',
+        img: '12_item.jpeg',
+        brand: 'HiLight · Korea Samsung',
+        name: 'HiLight Korea Samsung IP68 LED Module',
+        shortName: 'HiLight Samsung IP68 LED',
+        badge: 'IP68 Waterproof',
+        spec: '12V DC · 1.5W · 160° Wide Beam',
+        desc: 'Genuine Korea Samsung 1.5W waterproof IP68 LED modules engineered for crisp uniform glow inside 3D acrylic, steel halo, and outdoor fascias.',
+        usedIn: '3D Acrylic LED, ACP Cutout, 304 SS Halo Letters, Lollipop & Pylons',
+        searchKey: 'HiLight Samsung IP68'
+      },
+      orcaLed: {
+        id: 'orcaLed',
+        img: '14_item.jpeg',
+        brand: 'ORCA Premium',
+        name: 'ORCA Premium 3 SMD LED Module',
+        shortName: 'ORCA 3 SMD LED Module',
+        badge: '3-Yr Warranty',
+        spec: 'Waterproof · White / Warm / Natural / Red',
+        desc: 'Super-bright 3 SMD waterproof signage modules backed by a 3-year warranty for long-life storefront fascias, lightboxes, and outdoor signs.',
+        usedIn: '3D Acrylic Letters, ACP Boards, Glow Sign Flex, Fabric & Pylons',
+        searchKey: 'ORCA 3 SMD'
+      },
+      led220v: {
+        id: 'led220v',
+        img: '15_item.jpeg',
+        brand: 'HiLight AC Series',
+        name: 'HiLight 220V LED Module',
+        shortName: 'HiLight 220V LED Module',
+        badge: 'Direct AC 220V',
+        spec: '2835-72V Chip · 2W · 160° PC Lens',
+        desc: 'High-efficiency direct AC 220V modules with intelligent wide-voltage IC and 1.0mm aluminium substrate for bright backlit flex boxes and large lightboxes.',
+        usedIn: 'Glow Sign Flex Boards, Tension Fabric Boards, Standees & Pylons',
+        searchKey: 'HiLight 220V'
+      },
+      ledStrip: {
+        id: 'ledStrip',
+        img: '10_item.jpeg',
+        brand: 'HiLight Strips',
+        name: 'HiLight 2835 LED Strips (240 LEDs/m)',
+        shortName: 'HiLight 240 LED/m Strip',
+        badge: '50,000 Hr Life',
+        spec: '12V DC · 22W/m · Warm White · 240 LEDs/m',
+        desc: 'Ultra-dense 240 LEDs/m flexible strips with low heat emission and strong adhesive backing for smooth edge-lit frames, backlit logos, and house name plates.',
+        usedIn: 'Clip-On Frames, Slim Blackout Boards, Menu Frames, Backlit Name Plates',
+        searchKey: 'HiLight 240 LED'
+      },
+      waterproofSmps: {
+        id: 'waterproofSmps',
+        img: '16_item.jpeg',
+        brand: 'HiLight Heavy-Duty',
+        name: 'HiLight Semi-Waterproof SMPS (12V 200W–600W)',
+        shortName: 'HiLight Waterproof SMPS',
+        badge: '2-Yr Warranty',
+        spec: '12V DC · Dust, Moisture & Corrosion Proof',
+        desc: 'Heavy-duty outdoor semi-waterproof SMPS power supply (200W / 400W / 600W) built to protect main-road LED boards against Delhi NCR monsoons and dust.',
+        usedIn: 'Outdoor 3D Acrylic, ACP Cutout, P10 Running Boards, Lollipop & Pylons',
+        searchKey: 'HiLight Waterproof SMPS'
+      },
+      slimSmps: {
+        id: 'slimSmps',
+        img: '13_item.jpeg',
+        brand: 'HiLight Compact',
+        name: 'HiLight Slim LED Power Supply (12V 2A–5A)',
+        shortName: 'HiLight Slim SMPS (24W–60W)',
+        badge: 'Slim Concealed',
+        spec: '12V DC · 24W (2A) / 36W (3A) / 60W (5A)',
+        desc: 'Ultra-slim metal bar LED power supplies that tuck invisibly behind slim clip-on frames, backlit menu boards, indoor logo walls, and reception signs.',
+        usedIn: 'Clip-On LED Frames, Slim Blackout, Menu Boards, LED Standees & Receptions',
+        searchKey: 'HiLight Slim SMPS'
+      },
+      adaptor12v: {
+        id: 'adaptor12v',
+        img: '11_item.jpeg',
+        brand: 'HiLight Indoor',
+        name: 'HiLight 12V 1.5A LED Power Adaptor',
+        shortName: 'HiLight 12V 1.5A Adaptor',
+        badge: 'Plug & Play',
+        spec: '100–280V AC Input · 12V 1.5A DC Output',
+        desc: 'Compact wall plug-in 12V 1.5A DC power adaptor for effortless plug-and-play operation of custom silicone neon signs and backlit house name plates.',
+        usedIn: 'Custom Silicone Neon Signs, House Name Plates & Small Acrylic Boards',
+        searchKey: 'HiLight 12V 1.5A Adaptor'
+      }
+    };
+
+    const COMPONENT_LIST = Object.values(HARDWARE_COMPONENTS);
+
+    /* ========================================================================
+       ALL 10 MAIN CATEGORIES & 40 INDIVIDUAL SUB-PRODUCTS + MAPPED COMPONENTS
        ======================================================================== */
     const CATALOG_SECTIONS = [
       {
@@ -1726,12 +2445,13 @@
             badge: 'Most Popular',
             badgeGold: true,
             img: '3d_acrylic_letter-40kb.jpg',
-            short: 'Raised 3D cast acrylic letters with bright front-lit IP67 Samsung/Osram LEDs.',
+            short: 'Raised 3D cast acrylic letters with bright front-lit IP68 Samsung / ORCA LEDs.',
             meta: '3–5mm Cast Acrylic · Outdoor',
             material: '3mm–5mm Virgin Cast Acrylic',
-            lighting: 'IP67 Waterproof 12V LEDs',
+            lighting: 'HiLight Korea Samsung IP68 / ORCA 3 SMD LEDs',
             usage: 'Showrooms, Pharmacies, Salons, Shops',
-            turnaround: '2 – 4 Working Days'
+            turnaround: '2 – 4 Working Days',
+            components: ['samsungLed', 'orcaLed', 'waterproofSmps']
           },
           {
             name: 'Acrylic Letter ACP Board',
@@ -1740,9 +2460,10 @@
             short: '3D glowing acrylic letters mounted directly onto a matte or metallic ACP panel fascia.',
             meta: '4mm ACP + 3D Acrylic',
             material: '4mm Exterior ACP + Cast Acrylic',
-            lighting: 'Front-Lit / Back-Lit Waterproof LEDs',
+            lighting: 'HiLight Korea Samsung IP68 + Waterproof SMPS',
             usage: 'Main-Road Stores & Brand Outlets',
-            turnaround: '2 – 4 Working Days'
+            turnaround: '2 – 4 Working Days',
+            components: ['samsungLed', 'orcaLed', 'waterproofSmps']
           },
           {
             name: 'Acrylic Sandwich Board',
@@ -1751,9 +2472,10 @@
             short: 'Double-layer crystal clear acrylic panels with graphic sandwiched inside on SS studs.',
             meta: 'Glass-Look · Standoff Mount',
             material: 'Dual-Layer Clear Cast Acrylic',
-            lighting: 'Non-Lit or Soft Edge-Lit Option',
+            lighting: 'Non-Lit or HiLight 240 LED/m Edge-Lit Strip',
             usage: 'Office Entrances, Clinics & Studios',
-            turnaround: '24 – 48 Hours'
+            turnaround: '24 – 48 Hours',
+            components: ['ledStrip', 'adaptor12v']
           },
           {
             name: 'Acrylic Painting LED Logo',
@@ -1762,9 +2484,10 @@
             short: 'Custom backlit acrylic wall art logos and luminous painted brand panels for feature walls.',
             meta: 'UV Art + Soft Backlight',
             material: 'Cast Acrylic + High-Res Graphic Finish',
-            lighting: 'Concealed 12V Warm / Cool LEDs',
+            lighting: 'HiLight 2835 LED Strips + Slim Power Supply',
             usage: 'Salons, Receptions & Boutique Walls',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'slimSmps']
           },
           {
             name: 'Small Acrylic Boards',
@@ -1773,9 +2496,10 @@
             short: 'Compact laser-cut glossy and matte acrylic shop boards, counter plaques, and indoor signs.',
             meta: 'Custom Compact Sizes',
             material: '3mm–5mm Virgin Cast Acrylic',
-            lighting: 'Non-Lit or Backlit Counter Option',
+            lighting: 'Non-Lit or HiLight LED Strip + 12V Adaptor',
             usage: 'Counters, Desks, Shops & Clinics',
-            turnaround: '24 – 48 Hours'
+            turnaround: '24 – 48 Hours',
+            components: ['ledStrip', 'adaptor12v']
           }
         ]
       },
@@ -1795,9 +2519,10 @@
             short: 'Your exact brand logo or icon hand-fitted in glowing silicone neon on contour acrylic.',
             meta: '6mm / 8mm Flex · 12V Safe',
             material: 'Clear 6–8mm Acrylic + Silicone LED',
-            lighting: 'High-Density 12V Flex Neon + Dimmer',
+            lighting: '12V Silicone Flex + HiLight Adaptor / Slim SMPS',
             usage: 'Cafes, Studios, Gaming Zones & Retail',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['adaptor12v', 'slimSmps']
           },
           {
             name: 'Cafe & Salon Quote Neon',
@@ -1806,9 +2531,10 @@
             short: 'Script typography and catchy tagline neon signs designed to make selfie walls pop.',
             meta: 'Script Fonts · 12+ Colors',
             material: 'Laser-Cut Clear Acrylic Backboard',
-            lighting: 'Warm White, Pink, Cyan, Gold & More',
+            lighting: '12V Flex Neon + Plug-In HiLight 1.5A Adaptor',
             usage: 'Cafes, Bakeries, Salons & Lounges',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['adaptor12v', 'ledStrip']
           },
           {
             name: 'Multi-Color Silicone Flex Neon',
@@ -1817,9 +2543,10 @@
             short: 'Vibrant dual- and multi-color neon illustrations with optional UV-printed background graphics.',
             meta: 'Multi-Shade · Low Power',
             material: 'UV Printed Clear Acrylic + Silicone Tube',
-            lighting: 'Multi-Color 12V Plug-In Adapter',
+            lighting: 'Multi-Color 12V Flex + HiLight Slim SMPS / Adaptor',
             usage: 'Gyms, Restaurants, Events & Home Decor',
-            turnaround: '2 – 4 Working Days'
+            turnaround: '2 – 4 Working Days',
+            components: ['slimSmps', 'adaptor12v']
           }
         ]
       },
@@ -1839,9 +2566,10 @@
             short: 'Mirror Gold, Rose Gold, and Silver 304 SS 3D channel letters with warm rear halo glow.',
             meta: '304 Rust-Free · Halo Backlit',
             material: '304 Stainless Steel (Mirror / Brushed)',
-            lighting: 'Warm White / Cool White Rear Halo LED',
+            lighting: 'HiLight Korea Samsung IP68 + Waterproof SMPS',
             usage: 'Jewellers, Hotels, Hospitals & Lobbies',
-            turnaround: '3 – 5 Working Days'
+            turnaround: '3 – 5 Working Days',
+            components: ['samsungLed', 'waterproofSmps']
           },
           {
             name: 'SS Name Plates',
@@ -1850,9 +2578,10 @@
             short: 'Precision etched or raised-letter stainless steel plates for company doors and clinics.',
             meta: 'Weatherproof · Stud Mount',
             material: '304 Brushed / Mirror Stainless Steel',
-            lighting: 'Non-Lit or Backlit Standoff Option',
+            lighting: 'Non-Lit or Backlit HiLight Strip + Slim SMPS',
             usage: 'Offices, Doctors, Advocates & Clinics',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'slimSmps']
           },
           {
             name: 'House Name Plate',
@@ -1861,9 +2590,10 @@
             short: 'Elegant custom-cut gold steel, acrylic, and backlit family name plates for flats and villas.',
             meta: 'Custom Fonts · Backlit Option',
             material: '304 Gold SS / Acrylic / Wood Finish',
-            lighting: 'Warm LED Glow or Classic Non-Lit',
+            lighting: 'HiLight Warm White LED Strip + 12V Adaptor',
             usage: 'Villas, Builder Floors & Society Flats',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'adaptor12v']
           },
           {
             name: '2D Cutting Name Plate',
@@ -1872,9 +2602,10 @@
             short: 'Crisp laser-cut 2D stainless steel and acrylic doorway name plates with clean bevel edges.',
             meta: 'Laser Cut · Custom Fonts',
             material: 'Laser-Cut 304 SS or Cast Acrylic',
-            lighting: 'Non-Lit or Soft Rear Halo Option',
+            lighting: 'Non-Lit or HiLight Warm Halo Strip + Adaptor',
             usage: 'Homes, Studios, Cabins & Offices',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'adaptor12v']
           },
           {
             name: 'Round Name Plate',
@@ -1883,9 +2614,10 @@
             short: 'Stylish circular metal and acrylic name plates crafted for modern residences and boutique entries.',
             meta: 'Circular · Gold / Matte Finish',
             material: '304 Stainless Steel / Cast Acrylic',
-            lighting: 'Non-Lit or Warm Perimeter Glow',
+            lighting: 'Non-Lit or HiLight Warm Perimeter Strip + Adaptor',
             usage: 'Flats, Villas, Cafes & Salons',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'adaptor12v']
           }
         ]
       },
@@ -1906,9 +2638,10 @@
             short: 'CNC-routed 3–4mm exterior ACP sheet with glowing flush or raised acrylic letters inlaid.',
             meta: 'CNC Routed · Coated MS Frame',
             material: '3–4mm Exterior PVDF ACP + Cast Acrylic',
-            lighting: 'IP67 Waterproof Internal LED Modules',
+            lighting: 'HiLight Samsung IP68 / ORCA 3 SMD + Waterproof SMPS',
             usage: 'Market Shops, Pharmacies & Showrooms',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['samsungLed', 'orcaLed', 'waterproofSmps']
           },
           {
             name: 'ACP & Vinyl Print Board',
@@ -1928,9 +2661,10 @@
             short: 'Bright backlit Star Flex box mounted on a weather-sealed iron frame for quick shop launches.',
             meta: 'Star Backlit Flex · 24–48 Hrs',
             material: 'MS Iron Box + GI Backing + Star Flex',
-            lighting: 'Uniform 12V LED Bars / LED Tubes',
+            lighting: 'HiLight 220V LED Modules / ORCA 3 SMD Modules',
             usage: 'Retail Shops, Medical Stores & Outlets',
-            turnaround: '24 – 48 Hours'
+            turnaround: '24 – 48 Hours',
+            components: ['led220v', 'orcaLed']
           },
           {
             name: 'Shop Front ACP Cladding',
@@ -1972,9 +2706,10 @@
             short: 'Sleek freestanding backlit acrylic lightbox standee with quick-change graphic front.',
             meta: 'Slim Profile · Bright Glow',
             material: 'Powder-Coated Metal + Translucent Media',
-            lighting: 'Internal Edge-Lit / Backlit LEDs',
+            lighting: 'HiLight 220V Module / LED Strip + Slim SMPS',
             usage: 'Salons, Restaurants, Clinics & Banks',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['led220v', 'ledStrip', 'slimSmps']
           },
           {
             name: 'Portable Promo Standee',
@@ -2005,9 +2740,10 @@
             short: 'Full-color animated scrolling LED matrix supporting vibrant graphics, borders, and offers.',
             meta: 'Wi-Fi Mobile App · RGB',
             material: 'Waterproof Aluminium Cabinet + RGB LEDs',
-            lighting: 'High-Brightness Full-Color Matrix',
+            lighting: 'Full-Color P10 Matrix + HiLight Waterproof SMPS',
             usage: 'Pharmacies, Electronics & Coaching Centers',
-            turnaround: '2 – 4 Working Days'
+            turnaround: '2 – 4 Working Days',
+            components: ['waterproofSmps']
           },
           {
             name: 'Single-Colour LED Running Board',
@@ -2016,9 +2752,10 @@
             short: 'Crisp single-color Red, White, Amber, or Green scrolling message board with low power use.',
             meta: 'Red / White / Green / Amber',
             material: 'Sealed Metal Frame + P10 LED Modules',
-            lighting: 'Daylight-Visible Single Color Matrix',
+            lighting: 'Daylight-Visible P10 + HiLight Waterproof SMPS',
             usage: 'Medical Stores, Clinics, Banks & Shops',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['waterproofSmps']
           },
           {
             name: 'Outdoor Waterproof P10 LED Board',
@@ -2027,9 +2764,10 @@
             short: 'Weatherproof high-nit outdoor P10 scrolling fascia engineered to stay legible in direct sun.',
             meta: 'IP65 Outdoor · Hindi/English',
             material: 'Weather-Sealed Cabinet + Outdoor P10',
-            lighting: 'Ultra-Bright Outdoor LED Modules',
+            lighting: 'Outdoor P10 Matrix + HiLight Waterproof SMPS',
             usage: 'Highway Shops, Hospitals & Showrooms',
-            turnaround: '3 – 4 Working Days'
+            turnaround: '3 – 4 Working Days',
+            components: ['waterproofSmps']
           }
         ]
       },
@@ -2049,9 +2787,10 @@
             short: 'Snap-open anodized aluminium LED frame — swap promotional posters anytime without tools.',
             meta: '18–25mm Ultra-Slim',
             material: 'Anodized Aluminium + LGP Acrylic Sheet',
-            lighting: 'Uniform Edge-Lit High-CRI LEDs',
+            lighting: 'HiLight 240 LED/m Strip + HiLight Slim SMPS',
             usage: 'Salons, Pharmacies, Malls & Retailers',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'slimSmps']
           },
           {
             name: 'Slim Blackout LED Board',
@@ -2060,9 +2799,10 @@
             short: 'Frameless-look slim magnetic blackout LED panel with crisp edge-to-edge backlit contrast.',
             meta: 'Magnetic Face · Modern Look',
             material: 'Blackout Acrylic Front + Slim Alloy Body',
-            lighting: 'High-Efficiency 12V LED Strip Array',
+            lighting: 'HiLight 2835 LED Strips + Slim Power Supply',
             usage: 'Boutiques, Optical Stores & Studios',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'slimSmps']
           },
           {
             name: 'Tension Fabric Sign Board',
@@ -2071,9 +2811,10 @@
             short: 'Seamless UV-printed backlit fabric tucked into slim silicone-edge aluminium profiles.',
             meta: 'Seamless · Large Format',
             material: 'Aluminium SEG Profile + Backlit Fabric',
-            lighting: 'Full Rear Lattice LED Illumination',
+            lighting: 'HiLight 220V / ORCA 3 SMD Backlit Lattice',
             usage: 'Showrooms, Mall Walls & Exhibitions',
-            turnaround: '2 – 4 Working Days'
+            turnaround: '2 – 4 Working Days',
+            components: ['led220v', 'orcaLed', 'slimSmps']
           },
           {
             name: 'Backlit Menu Frames',
@@ -2082,9 +2823,10 @@
             short: 'Matched multi-panel backlit menu boards installed cleanly behind restaurant and cafe counters.',
             meta: 'Multi-Panel · Translite Film',
             material: 'Slim Black Aluminium + Translite Print',
-            lighting: 'Bright Color-True Food Lighting LEDs',
+            lighting: 'HiLight 2835 LED Strips + Concealed Slim SMPS',
             usage: 'QSRs, Bakeries, Cafes & Food Courts',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'slimSmps']
           }
         ]
       },
@@ -2104,20 +2846,22 @@
             short: 'Classic circular double-sided glowing acrylic sign on a sturdy wall-mount metal bracket.',
             meta: '18" / 24" / Custom Diameter',
             material: 'Vacuum-Formed / Flat Acrylic + Alloy Rim',
-            lighting: 'Double-Sided IP67 Internal LEDs',
+            lighting: 'HiLight Samsung IP68 / ORCA 3 SMD + Waterproof SMPS',
             usage: 'Cafes, Salons, Pharmacies & High Streets',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['samsungLed', 'orcaLed', 'waterproofSmps']
           },
           {
             name: 'Square Flange Sign',
             badge: 'Bold Branding',
             img: 'Square Flange Sign-40kb.jpg',
             short: 'Clean square or rectangular projecting backlit box maximizing logo readability from both sides.',
-            meta: 'Heavy Wall Flange · IP67',
+            meta: 'Heavy Wall Flange · IP68',
             material: 'MS / Aluminium Box + Backlit Acrylic',
-            lighting: 'Uniform Dual-Face 12V LED Modules',
+            lighting: 'HiLight Samsung IP68 / ORCA 3 SMD + Waterproof SMPS',
             usage: 'ATMs, Clinics, Retail Chains & Offices',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['samsungLed', 'orcaLed', 'waterproofSmps']
           },
           {
             name: 'Double-Sided Projecting Blade Sign',
@@ -2126,9 +2870,10 @@
             short: 'Custom projecting blade sign crafted for maximum perpendicular visibility along busy markets.',
             meta: 'Dual-Face · Heavy Bracket',
             material: 'Cast Acrylic + Metal Side Return',
-            lighting: 'Full Front & Back LED Illumination',
+            lighting: 'HiLight Korea Samsung IP68 + Waterproof SMPS',
             usage: 'Dental Clinics, Cafes & Boutique Stores',
-            turnaround: '3 – 4 Working Days'
+            turnaround: '3 – 4 Working Days',
+            components: ['samsungLed', 'waterproofSmps']
           }
         ]
       },
@@ -2170,9 +2915,10 @@
             short: 'Executive reception backdrops, director cabin name plates, and meeting room slider signs.',
             meta: 'Acrylic / SS / Standoff Studs',
             material: 'Cast Acrylic, Brushed SS & Frosted Glass',
-            lighting: 'Halo Backlit or Executive Non-Lit',
+            lighting: 'HiLight 2835 Halo Strip + Concealed Slim SMPS',
             usage: 'IT Offices, Real Estate, Clinics & Banks',
-            turnaround: '2 – 3 Working Days'
+            turnaround: '2 – 3 Working Days',
+            components: ['ledStrip', 'slimSmps']
           },
           {
             name: 'Acrylic Non-Light Plate',
@@ -2236,9 +2982,10 @@
             short: 'Tall freestanding double-sided illuminated monolith anchored on concrete for highway visibility.',
             meta: '6 ft – 25 ft+ Custom Height',
             material: 'Heavy MS Truss + 4mm ACP + Acrylic',
-            lighting: 'Dual-Side Backlit IP67 LED Modules',
+            lighting: 'HiLight Samsung IP68 / 220V LED + Waterproof SMPS',
             usage: 'Hospitals, Societies, Colleges & Plazas',
-            turnaround: '5 – 10 Working Days'
+            turnaround: '5 – 10 Working Days',
+            components: ['samsungLed', 'led220v', 'waterproofSmps']
           },
           {
             name: 'Wayfinding & Directional Signage',
@@ -2258,22 +3005,54 @@
             short: 'Large-format MS angle iron hoardings, highway billboards, and illuminated rooftop building signs.',
             meta: 'Heavy MS Truss · Pan-NCR',
             material: 'Heavy MS Iron Truss + Star Flex / 3D Letters',
-            lighting: 'LED Floodlights or Giant 3D Channel Letters',
+            lighting: 'ORCA 3 SMD Waterproof LEDs + Waterproof SMPS',
             usage: 'Real Estate Sites, Colleges & Highways',
-            turnaround: '3 – 7 Working Days'
+            turnaround: '3 – 7 Working Days',
+            components: ['orcaLed', 'waterproofSmps']
           }
         ]
       }
     ];
 
-    // 2. Build DOM: Hero Category Tiles, Sticky Bar (with Highlighted ALL option), & 10 Sections
+    // 2. Build DOM: Hero Category Tiles, Sticky Bar, 10 Sections + Slidebars, & Components Band
     const visualJumpGrid = document.getElementById('visualJumpGrid');
     const stickyCatRail = document.getElementById('stickyCatRail');
     const catalogContainer = document.getElementById('catalogContainer');
+    const componentsGrid = document.getElementById('componentsGrid');
     const heroAllBtn = document.getElementById('heroAllBtn');
     const heroAllCount = document.getElementById('heroAllCount');
     const flatProductsMap = {};
+    const cardSlideState = {};
     const TOTAL_ITEMS = CATALOG_SECTIONS.reduce((sum, s) => sum + s.items.length, 0);
+
+    function buildSlidesForItem(item) {
+      const slides = [
+        {
+          src: imgPath(item.img),
+          label: item.badge,
+          caption: `${item.name} · Custom Built to Site Size`,
+          thumbLabel: 'Board',
+          isComp: false,
+          badgeGold: !!item.badgeGold
+        }
+      ];
+      if (item.components && item.components.length) {
+        item.components.forEach(cId => {
+          const comp = HARDWARE_COMPONENTS[cId];
+          if (comp) {
+            slides.push({
+              src: imgPath(comp.img),
+              label: `Used Inside: ${comp.shortName}`,
+              caption: `Used Inside: ${comp.name} (${comp.spec})`,
+              thumbLabel: comp.shortName,
+              isComp: true,
+              badgeGold: false
+            });
+          }
+        });
+      }
+      return slides;
+    }
 
     function buildCatalogDOM() {
       heroAllCount.textContent = `${TOTAL_ITEMS} Products`;
@@ -2302,7 +3081,7 @@
         </button>
       `).join('');
 
-      // 10 Category Sections with Individual Sub-Product Photo Cards
+      // 10 Category Sections with Individual Sub-Product Photo Cards + Component Slidebars
       catalogContainer.innerHTML = CATALOG_SECTIONS.map((sec, sIdx) => {
         const tone = sIdx % 2 === 0 ? 'tone-white' : 'tone-stone';
         const colClass = sec.items.length === 4 ? 'cols-4' : 'cols-3';
@@ -2310,22 +3089,59 @@
 
         const cardsHTML = sec.items.map((item, iIdx) => {
           const itemKey = `${sec.id}-${iIdx}`;
-          const resolvedImg = imgPath(item.img);
-          flatProductsMap[itemKey] = { ...item, resolvedImg, parentTitle: sec.title, parentNum: sec.num };
-          const searchBlob = `${item.name} ${item.short} ${item.meta} ${item.usage} ${item.material} ${sec.title} ${sec.shortName}`.toLowerCase();
+          const slides = buildSlidesForItem(item);
+          const resolvedImg = slides[0].src;
+          const compObjs = (item.components || []).map(cId => HARDWARE_COMPONENTS[cId]).filter(Boolean);
+          const compNamesText = compObjs.map(c => `${c.name} ${c.shortName} ${c.brand} ${c.spec}`).join(' ');
+
+          flatProductsMap[itemKey] = {
+            ...item,
+            itemKey,
+            resolvedImg,
+            slides,
+            compObjs,
+            parentTitle: sec.title,
+            parentNum: sec.num
+          };
+          cardSlideState[itemKey] = 0;
+
+          const searchBlob = `${item.name} ${item.short} ${item.meta} ${item.usage} ${item.material} ${compNamesText} ${sec.title} ${sec.shortName}`.toLowerCase();
+          const hasSlider = slides.length > 1;
+
+          const sliderControlsHTML = hasSlider ? `
+            <button type="button" class="card-slide-arrow prev" onclick="event.stopPropagation(); stepCardSlide('${itemKey}', -1)" aria-label="Previous image">‹</button>
+            <button type="button" class="card-slide-arrow next" onclick="event.stopPropagation(); stepCardSlide('${itemKey}', 1)" aria-label="Next image">›</button>
+            <div class="card-slide-dots" id="dots-${itemKey}" onclick="event.stopPropagation()">
+              ${slides.map((sl, dIdx) => `<button type="button" class="c-dot ${dIdx === 0 ? 'active' : ''}" onclick="setCardSlide('${itemKey}', ${dIdx})" aria-label="Slide ${dIdx + 1}: ${sl.thumbLabel}"></button>`).join('')}
+            </div>
+          ` : '';
+
+          const usedPartsHTML = compObjs.length ? `
+            <div class="used-parts-box">
+              <span class="used-parts-lbl">Genuine Components Used (Tap to Preview):</span>
+              <div class="used-parts-pills" id="parts-${itemKey}">
+                ${compObjs.map((c, cIdx) => `<button type="button" class="part-chip" onclick="setCardSlide('${itemKey}', ${cIdx + 1})" title="Preview ${c.name}">${c.shortName}</button>`).join('')}
+              </div>
+            </div>
+          ` : '';
 
           return `
             <article class="sub-card reveal" data-search="${searchBlob.replace(/"/g, '')}">
-              <div class="sub-photo" onclick="openSpecModal('${itemKey}')">
-                <img src="${resolvedImg}" alt="${item.name}" loading="lazy" />
-                <span class="sub-badge ${item.badgeGold ? 'gold' : ''}">${item.badge}</span>
-                <span class="sub-quick-eye">Quick Specs</span>
+              <div class="sub-photo" onclick="openLightboxForProduct('${itemKey}')" title="Click to open full-screen">
+                <img id="img-${itemKey}" src="${resolvedImg}" alt="${item.name}" loading="lazy" />
+                <span id="badge-${itemKey}" class="sub-badge ${item.badgeGold ? 'gold' : ''}">${item.badge}</span>
+                ${sliderControlsHTML}
+                <span class="sub-quick-eye">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  View Big
+                </span>
               </div>
               <div class="sub-body">
                 <div>
                   <h3>${item.name}</h3>
                   <p>${item.short}</p>
                   <span class="sub-meta-line">${item.meta}</span>
+                  ${usedPartsHTML}
                 </div>
                 <div class="sub-actions">
                   <button type="button" class="btn-view-spec" onclick="openSpecModal('${itemKey}')">View Specs</button>
@@ -2361,9 +3177,70 @@
           </section>
         `;
       }).join('');
+
+      // Dedicated Genuine Components Showcase Grid (All 7 Items — Click Any Photo to Enlarge!)
+      componentsGrid.innerHTML = COMPONENT_LIST.map((c, cIdx) => `
+        <article class="comp-card reveal">
+          <div class="comp-media" onclick="openLightboxForComponent(${cIdx})" title="Click to view full-screen">
+            <img src="${imgPath(c.img)}" alt="${c.name}" loading="lazy" />
+            <span class="comp-tag-top">${c.badge}</span>
+            <span class="sub-quick-eye">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              View Big
+            </span>
+          </div>
+          <div class="comp-body">
+            <div>
+              <span class="comp-brand">${c.brand}</span>
+              <h3>${c.name}</h3>
+              <p>${c.desc}</p>
+              <div class="comp-used-in"><strong>Used In:</strong> ${c.usedIn}</div>
+            </div>
+            <button type="button" class="comp-filter-btn" onclick="quickSearch('${c.searchKey}')">See Boards Using This →</button>
+          </div>
+        </article>
+      `).join('');
     }
 
     buildCatalogDOM();
+
+    // 2B. Per-Card Photo Slidebar Logic (Product Photo <-> Genuine Component Photos)
+    function setCardSlide(itemKey, targetIdx) {
+      const item = flatProductsMap[itemKey];
+      if (!item || !item.slides.length) return;
+      const total = item.slides.length;
+      const idx = ((targetIdx % total) + total) % total;
+      cardSlideState[itemKey] = idx;
+
+      const slide = item.slides[idx];
+      const imgEl = document.getElementById(`img-${itemKey}`);
+      const badgeEl = document.getElementById(`badge-${itemKey}`);
+      const dotsWrap = document.getElementById(`dots-${itemKey}`);
+      const partsWrap = document.getElementById(`parts-${itemKey}`);
+
+      if (imgEl) {
+        imgEl.src = slide.src;
+        imgEl.alt = slide.caption;
+        imgEl.classList.toggle('is-comp-img', slide.isComp);
+      }
+      if (badgeEl) {
+        badgeEl.textContent = slide.label;
+        badgeEl.className = `sub-badge ${slide.isComp ? 'comp-tag' : (slide.badgeGold ? 'gold' : '')}`;
+      }
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll('.c-dot').forEach((d, dIdx) => d.classList.toggle('active', dIdx === idx));
+      }
+      if (partsWrap) {
+        partsWrap.querySelectorAll('.part-chip').forEach((chip, cIdx) => {
+          chip.classList.toggle('active-part', idx === cIdx + 1);
+        });
+      }
+    }
+
+    function stepCardSlide(itemKey, dir) {
+      const current = cardSlideState[itemKey] || 0;
+      setCardSlide(itemKey, current + dir);
+    }
 
     // 3. Category Selection + Search Engine (Scrolls to Results on Enter!)
     const catalogSearchForm = document.getElementById('catalogSearchForm');
@@ -2485,7 +3362,6 @@
       scrollToResults(true);
     }
 
-    // Handle incoming hash links from other pages (e.g., products.html#neon-signs)
     window.addEventListener('DOMContentLoaded', () => {
       const hashId = window.location.hash.replace('#', '');
       if (hashId) {
@@ -2496,34 +3372,85 @@
       }
     });
 
-    // 4. Price-Free Sub-Product Quick-View Modal
+    // 4. Price-Free Sub-Product Quick-View Modal + Synced Slidebar
     const modalBackdrop = document.getElementById('specModalBackdrop');
     const modalCat = document.getElementById('modalCat');
     const modalTitle = document.getElementById('modalTitle');
     const modalImg = document.getElementById('modalImg');
+    const modalImgFoot = document.getElementById('modalImgFoot');
+    const modalThumbStrip = document.getElementById('modalThumbStrip');
+    const modalPrevBtn = document.getElementById('modalPrevBtn');
+    const modalNextBtn = document.getElementById('modalNextBtn');
     const modalDesc = document.getElementById('modalDesc');
     const modalSpecs = document.getElementById('modalSpecs');
     const modalQuoteBtn = document.getElementById('modalQuoteBtn');
     const modalWaBtn = document.getElementById('modalWaBtn');
 
+    let activeModalItem = null;
+    let activeModalSlideIdx = 0;
+
+    function setModalSlide(idx) {
+      if (!activeModalItem || !activeModalItem.slides.length) return;
+      const total = activeModalItem.slides.length;
+      activeModalSlideIdx = ((idx % total) + total) % total;
+      const slide = activeModalItem.slides[activeModalSlideIdx];
+
+      modalImg.src = slide.src;
+      modalImg.alt = slide.caption;
+      modalImg.classList.toggle('is-comp-img', slide.isComp);
+      modalImgFoot.textContent = slide.caption;
+
+      modalThumbStrip.querySelectorAll('.m-thumb').forEach((btn, bIdx) => {
+        btn.classList.toggle('active', bIdx === activeModalSlideIdx);
+      });
+    }
+
+    function stepModalSlide(dir) {
+      setModalSlide(activeModalSlideIdx + dir);
+    }
+
     function openSpecModal(key) {
       const item = flatProductsMap[key];
       if (!item) return;
 
+      activeModalItem = item;
+      const startSlide = cardSlideState[key] || 0;
+
       modalCat.textContent = `CATEGORY ${item.parentNum} // ${item.parentTitle}`;
       modalTitle.textContent = item.name;
-      modalImg.src = item.resolvedImg;
-      modalImg.alt = item.name;
       modalDesc.textContent = item.short;
+
+      const hasMultiple = item.slides.length > 1;
+      modalPrevBtn.style.display = hasMultiple ? 'flex' : 'none';
+      modalNextBtn.style.display = hasMultiple ? 'flex' : 'none';
+
+      modalThumbStrip.innerHTML = hasMultiple
+        ? item.slides.map((sl, idx) => `
+            <button type="button" class="m-thumb ${idx === startSlide ? 'active' : ''}" onclick="setModalSlide(${idx})">
+              <img src="${sl.src}" alt="${sl.thumbLabel}" class="${sl.isComp ? 'is-comp-img' : ''}" />
+              <span>${sl.thumbLabel}</span>
+            </button>
+          `).join('')
+        : '';
+
+      setModalSlide(startSlide);
 
       const rows = [
         ['Core Material', item.material],
-        ['Lighting / Finish', item.lighting],
+        ['Lighting / Finish', item.lighting]
+      ];
+      if (item.compObjs && item.compObjs.length) {
+        rows.push(['Genuine Components', item.compObjs.map(c => c.name).join(' + '), true]);
+      }
+      rows.push(
         ['Ideal For', item.usage],
         ['Fabrication Time', item.turnaround],
         ['Sizing', 'Custom Built to Exact Site Measurement']
-      ];
-      modalSpecs.innerHTML = rows.map(([k, v]) => `<div class="ms-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+      );
+
+      modalSpecs.innerHTML = rows.map(([k, v, highlight]) =>
+        `<div class="ms-row"><span>${k}</span><strong class="${highlight ? 'comp-highlight' : ''}">${v}</strong></div>`
+      ).join('');
 
       modalQuoteBtn.onclick = () => {
         closeSpecModal();
@@ -2534,15 +3461,148 @@
       modalWaBtn.href = `https://wa.me/919045389599?text=${waMsg}`;
 
       modalBackdrop.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
     }
 
     function closeSpecModal() {
       modalBackdrop.classList.remove('open');
-      if (!drawer.classList.contains('open')) {
-        document.body.style.overflow = '';
-      }
+      syncBodyScrollLock();
     }
+
+    /* ========================================================================
+       4B. RESPONSIVE FULL-SCREEN IMAGE LIGHTBOX (ALL PRODUCT & COMPONENT IMAGES)
+       ======================================================================== */
+    const imgLightbox = document.getElementById('imgLightbox');
+    const ilbStage = document.getElementById('ilbStage');
+    const ilbImg = document.getElementById('ilbImg');
+    const ilbCounter = document.getElementById('ilbCounter');
+    const ilbTitle = document.getElementById('ilbTitle');
+    const ilbCaption = document.getElementById('ilbCaption');
+    const ilbPrevBtn = document.getElementById('ilbPrevBtn');
+    const ilbNextBtn = document.getElementById('ilbNextBtn');
+    const ilbZoomBtn = document.getElementById('ilbZoomBtn');
+    const ilbSpecsBtn = document.getElementById('ilbSpecsBtn');
+    const ilbQuoteBtn = document.getElementById('ilbQuoteBtn');
+
+    let lbSlides = [];
+    let lbIndex = 0;
+    let lbZoomed = false;
+
+    function resetLightboxZoom() {
+      lbZoomed = false;
+      ilbStage.classList.remove('zoomed');
+      ilbZoomBtn.textContent = 'Zoom In';
+    }
+
+    function toggleLightboxZoom() {
+      lbZoomed = !lbZoomed;
+      ilbStage.classList.toggle('zoomed', lbZoomed);
+      ilbZoomBtn.textContent = lbZoomed ? 'Fit Screen' : 'Zoom In';
+    }
+
+    function renderImageLightboxSlide() {
+      if (!lbSlides.length) return;
+      const total = lbSlides.length;
+      lbIndex = ((lbIndex % total) + total) % total;
+      const cur = lbSlides[lbIndex];
+
+      resetLightboxZoom();
+      ilbImg.src = cur.src;
+      ilbImg.alt = cur.title;
+      ilbCounter.textContent = `${cur.kicker} · ${lbIndex + 1} / ${total}`;
+      ilbTitle.textContent = cur.title;
+      ilbCaption.textContent = cur.caption;
+
+      const multi = total > 1;
+      ilbPrevBtn.style.display = multi ? 'flex' : 'none';
+      ilbNextBtn.style.display = multi ? 'flex' : 'none';
+
+      if (cur.productKey) {
+        ilbSpecsBtn.style.display = 'inline-flex';
+        ilbSpecsBtn.onclick = () => {
+          closeImageLightbox();
+          openSpecModal(cur.productKey);
+        };
+      } else {
+        ilbSpecsBtn.style.display = 'none';
+      }
+
+      ilbQuoteBtn.onclick = () => {
+        closeImageLightbox();
+        closeSpecModal();
+        openDrawer(cur.quoteLabel);
+      };
+    }
+
+    function openImageLightbox(slides, startIdx = 0) {
+      lbSlides = slides;
+      lbIndex = startIdx;
+      renderImageLightboxSlide();
+      imgLightbox.classList.add('open');
+      syncBodyScrollLock();
+    }
+
+    function closeImageLightbox() {
+      imgLightbox.classList.remove('open');
+      resetLightboxZoom();
+      syncBodyScrollLock();
+    }
+
+    function stepImageLightbox(dir) {
+      if (lbSlides.length <= 1) return;
+      lbIndex += dir;
+      renderImageLightboxSlide();
+    }
+
+    function openLightboxForProduct(itemKey, forcedSlideIdx = null) {
+      const item = flatProductsMap[itemKey];
+      if (!item) return;
+      const startIdx = forcedSlideIdx !== null ? forcedSlideIdx : (cardSlideState[itemKey] || 0);
+      const slides = item.slides.map(sl => ({
+        src: sl.src,
+        kicker: `CATEGORY ${item.parentNum}`,
+        title: sl.isComp ? sl.label : item.name,
+        caption: sl.caption,
+        productKey: itemKey,
+        quoteLabel: `${item.name} (${item.parentTitle})`
+      }));
+      openImageLightbox(slides, startIdx);
+    }
+
+    function openLightboxFromModal() {
+      if (!activeModalItem) return;
+      openLightboxForProduct(activeModalItem.itemKey, activeModalSlideIdx);
+    }
+
+    function openLightboxForComponent(compIdx) {
+      const slides = COMPONENT_LIST.map(c => ({
+        src: imgPath(c.img),
+        kicker: `GENUINE COMPONENT · ${c.brand.toUpperCase()}`,
+        title: c.name,
+        caption: `${c.spec} — Used in: ${c.usedIn}`,
+        productKey: null,
+        quoteLabel: `Signboard with ${c.name}`
+      }));
+      openImageLightbox(slides, compIdx);
+    }
+
+    // Mobile Touch Swipe Left/Right inside Full-Screen Image Lightbox
+    let lbTouchStartX = 0;
+    let lbTouchStartY = 0;
+    ilbStage.addEventListener('touchstart', e => {
+      if (lbZoomed || e.touches.length !== 1) return;
+      lbTouchStartX = e.touches[0].clientX;
+      lbTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    ilbStage.addEventListener('touchend', e => {
+      if (lbZoomed || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      const dy = e.changedTouches[0].clientY - lbTouchStartY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) {
+        stepImageLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
 
     // 5. Scroll Reveal Observer
     const revealObs = new IntersectionObserver(entries => {
@@ -2561,6 +3621,15 @@
     const qProduct = document.getElementById('qProduct');
     const drawerWaBtn = document.getElementById('drawerWaBtn');
 
+    function syncBodyScrollLock() {
+      const anyOpen =
+        imgLightbox.classList.contains('open') ||
+        modalBackdrop.classList.contains('open') ||
+        drawer.classList.contains('open') ||
+        mobileDrawer.classList.contains('open');
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
     function openDrawer(productLabel) {
       const label = productLabel || 'General Signboard Inquiry';
       qProduct.value = label;
@@ -2569,18 +3638,27 @@
 
       drawer.classList.add('open');
       overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
+      syncBodyScrollLock();
     }
 
     function closeDrawer() {
       drawer.classList.remove('open');
       overlay.classList.remove('open');
-      document.body.style.overflow = '';
+      syncBodyScrollLock();
     }
 
     window.addEventListener('keydown', e => {
+      if (imgLightbox.classList.contains('open')) {
+        if (e.key === 'Escape') { closeImageLightbox(); return; }
+        if (e.key === 'ArrowRight') { stepImageLightbox(1); return; }
+        if (e.key === 'ArrowLeft') { stepImageLightbox(-1); return; }
+      }
+      if (modalBackdrop.classList.contains('open')) {
+        if (e.key === 'Escape') { closeSpecModal(); return; }
+        if (e.key === 'ArrowRight') { stepModalSlide(1); return; }
+        if (e.key === 'ArrowLeft') { stepModalSlide(-1); return; }
+      }
       if (e.key === 'Escape') {
-        if (modalBackdrop.classList.contains('open')) closeSpecModal();
         if (drawer.classList.contains('open')) closeDrawer();
         if (mobileDrawer.classList.contains('open')) closeMobileMenu();
       }
